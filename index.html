@@ -135,7 +135,7 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 .scrim{position:fixed;inset:0;z-index:20;background:rgba(20,12,6,.6);opacity:0;visibility:hidden;transition:opacity .48s var(--ease),visibility 0s .62s}
 .sheet{position:fixed;z-index:21;left:50%;top:50%;width:min(560px,calc(100% - 32px));max-height:86vh;overflow:auto;background:var(--sheet);border:1px solid var(--line);border-radius:28px;padding:28px;transform:translate(-50%,-44%) scale(.97);opacity:0;visibility:hidden;transition:transform .62s var(--ease),opacity .36s var(--ease),visibility 0s .62s}
 .open .scrim,.open .sheet{opacity:1;visibility:visible;transition-delay:0s}.open .sheet{transform:translate(-50%,-50%)}
-.sheet h2{font-size:2.6rem;letter-spacing:-.055em;margin:4px 0 10px}.sheet ul{margin:14px 0 22px 18px}.sheet li{margin-bottom:6px}.sheet .acts{display:flex;gap:8px;flex-wrap:wrap}
+.sheet h2{font-size:2.6rem;letter-spacing:-.055em;margin:4px 0 10px}.sheet ul{margin:14px 0 22px 18px}.sheet li{margin-bottom:6px}.sheet p+p{margin-top:10px}.motto{display:block;color:var(--accent);font-size:1.45rem;font-weight:700;line-height:1.15;letter-spacing:-.035em}.sheet:focus{outline:none}.sheet .acts{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:920px){.sheet{left:0;top:auto;bottom:0;width:100%;border-radius:28px 28px 0 0;transform:translateY(100%)}.open .sheet{transform:none}}
 .in{transition:opacity .48s var(--ease),transform .48s var(--ease)}
 .js .in:not(.show){opacity:0;transform:translateY(18px)}
@@ -277,7 +277,7 @@ const io=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{const el=e.target,
   el.querySelectorAll('[data-to]').forEach(n=>on?count(n,d):cancelAnimationFrame(n.raf))});opening=false},{rootMargin:'-4% 0px -8%'});
 document.querySelectorAll('.in,.fade').forEach(el=>{io.observe(el);el.addEventListener('transitionend',e=>{if(e.target===el)el.style.transitionDelay=''})});
 const info={
- traytor:['Traytor','Founder, 2022 to 2024, relaunch planned','A streetwear brand built on one line: betray the narrative. I did everything except sew the clothes.',['Designed pieces in Procreate and created the graphics','Took measurements and recreated garments','Made the social videos, now past 2.8M views on TikTok'],'https://www.tiktok.com/@traytor_','See the TikTok'],
+ traytor:['Traytor','Founder, 2022 to 2024, relaunch planned','<span class="motto">Betray the narrative.</span></p><p>It’s okay to be <strong>different from what’s around you.</strong> Embrace who you are, then <strong>keep growing</strong> into someone better.</p><p>That’s the message behind this streetwear brand. I did everything except sew the clothes.',['Designed pieces in Procreate and created the graphics','Took measurements and recreated garments','Made the social videos, now past 2.8M views on TikTok'],'https://www.tiktok.com/@traytor_','See the TikTok'],
  core:['Core','Founder, 2025 to present','The company behind my other work. Core helps people, brands and businesses strengthen themselves from within.',['Set the idea, name and direction','Home for the products I build, including Command Center']],
  cc:['Command Center','Designer and builder','An app that lets sales teams track how they are performing.',['Designed the interface','Built the working app','Shaped by my own time on a sales team'],'','',[['cc-reports.jpg',658,'Reports screen comparing weekly totals'],['cc-donations.jpg',578,'Donation chart for one week']]]};
 const sheet=$('#sheet');let from;
