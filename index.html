@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#47302A">
 <title>Kerry Raiford Portfolio</title>
 <meta name="description" content="Kerry Raiford, founder and multimedia creative in Mobile, Alabama. Video, design and print.">
 <meta name="color-scheme" content="dark">
@@ -63,7 +63,7 @@
 <style>
 :root{--top:#47302A;--mid:#3D2D1E;--bot:#322C13;--card:rgba(255,236,222,.06);--line:rgba(255,236,222,.14);--ink:#F8EFE4;--ink2:#D2BEA5;--ink3:#CEBFAE;--accent:#E8C28B;--sel:#24170A;--big1:#E8C28B;--big2:rgba(232,194,139,.08);--focus:#9DBBFF;--sheet:#3D2D1E;--ease:cubic-bezier(.2,.75,.2,1);--ease-panel:cubic-bezier(.16,.84,.24,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--bot)}
+html{scroll-behavior:smooth;background:var(--bot)}@media(max-width:920px){html{background:var(--top)}}
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font:15px/1.55 "Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink2);position:relative;transition:color .2s var(--ease)}
 body::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#47302A,#3D2D1E,#322C13)}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:12px}
@@ -146,6 +146,10 @@ button.card{display:flex;flex-direction:column;align-items:stretch;font:inherit;
 .js .in:not(.show){opacity:0;transform:translateY(18px)}
 /* one number in focus: it grows and glows, the others step back, its note slides out and types */
 .stats{z-index:2}
+/* phones: a small arrow floats at the foot of the first screen until you scroll */
+.down{display:none;position:fixed;z-index:3;left:50%;bottom:max(8px,env(safe-area-inset-bottom));width:48px;height:44px;margin-left:-24px;place-items:center;color:var(--accent);opacity:0;visibility:hidden;translate:0 10px;transition:opacity .48s var(--ease),translate .48s var(--ease),visibility 0s .48s}
+.down svg{display:block;width:26px;height:26px;animation:bob 1.9s cubic-bezier(.45,0,.55,1) infinite alternate}@keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+.ready:not(.moved) .down{opacity:1;visibility:visible;translate:0 0;transition-delay:0s}.page:has(.stats.focus) .down{opacity:0!important}
 .stat::before{content:"";position:absolute;inset:-26px -34px -20px -44px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,183,84,.42),rgba(255,150,60,.14) 58%,transparent);opacity:0;scale:.6;pointer-events:none;transition:opacity .48s var(--ease),scale .62s var(--ease)}
 .stat b,.stat .cap{position:relative;transform-origin:0 60%;transition:transform .48s var(--ease),color .2s var(--ease)}
 .stat.on::before{opacity:1;scale:1}.stat.on b{transform:scale(1.14);color:#FFD08A}.stat.on .cap{transform:translateY(3px);color:var(--accent)}
@@ -170,15 +174,25 @@ button.card{display:flex;flex-direction:column;align-items:stretch;font:inherit;
  .page{padding:0 16px}
  .tabs{gap:6px}.tabs .pill{padding:8px 12px}
  @media(max-width:480px){.logo{width:88px}.tabs{flex-wrap:nowrap;gap:5px}.tabs .pill{padding:8px 9px;letter-spacing:.1em}}
- .hero{min-height:0;padding-bottom:20px}
+ .hero{display:flow-root;min-height:0;padding-bottom:20px}
  .big{font-size:23.5vw}
  .me,.intro,.stats{position:static;transform:none}
  .halo{width:100%;margin-left:-50%;height:460px}
  .me{transition:opacity .3s var(--ease),translate .9s var(--ease),scale .9s var(--ease)}
- .me{display:block;width:min(124%,640px);max-width:none;margin-inline:max(-12%,calc((100% - 640px)/2));margin-top:14vw;position:relative;left:0}
+ .me{display:block;width:min(124%,640px);max-width:none;margin-inline:max(-12%,calc((100% - 640px)/2));margin-top:calc(21.6vw - 28px);position:relative;left:0}
  .intro{max-width:none;bottom:0;margin-top:4px;position:relative}
  .hero{overflow:hidden;overflow:clip visible}.stats.stats{position:relative;right:auto;bottom:auto}.stat.on b{transform:scale(1.05)}.stat{position:static}.stat::before{display:none}.note{left:0;right:0;top:calc(100% + 10px);width:auto;background:rgba(44,30,19,.94);transform:translateY(-10px) scale(.98);transform-origin:50% 0}.stat.on .note{transform:none}.note::after{display:none}.hero.lean .me.show{translate:0 0}
  .stats{width:auto;display:grid;align-items:start;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+ .down{display:grid}
+ @media(max-width:480px){
+  nav{padding:12px 0}
+  .hero{--p:clamp(168px,calc(100svh - 37vw - 231px),94vw);display:flex;flex-direction:column;min-height:calc(100svh - 68px);padding-bottom:58px}
+  .big{top:-10px}
+  .me{height:var(--p);width:auto;aspect-ratio:1168/830;flex:none;align-self:flex-start;margin:calc(21.6vw - 20px - .048*var(--p)) 0 -24px calc(50% - .683*var(--p))}
+  .intro{margin-top:0}.intro h1{font-size:calc((100vw - 32px)/5.52);white-space:nowrap}.intro h1 br{display:none}.intro .label{margin:10px 0 6px;font-size:.78rem}
+  .stats.stats{margin-top:auto;padding-top:14px}.stat{padding:12px 0 0}
+  .note{top:auto;bottom:calc(100% + 2px);transform:translateY(10px) scale(.98);transform-origin:50% 100%}
+ }
  .three,.pair,.story,.work{grid-template-columns:1fr}.story{gap:14px}.tile,.bio{border-radius:20px;padding:22px}
  .card{border-radius:20px}
 }
@@ -203,7 +217,7 @@ button.card{display:flex;flex-direction:column;align-items:stretch;font:inherit;
   <div class="big disp" aria-hidden="true"><span class="in" data-d="105">p</span><span class="in" data-d="150">o</span><span class="in" data-d="195">r</span><span class="in" data-d="240">t</span><span class="in" data-d="285">f</span><span class="in" data-d="330">o</span><span class="in" data-d="375">l</span><span class="in" data-d="420">i</span><span class="in" data-d="465">o</span></div>
   <img class="me fade" data-d="440" src="cutout-color.png" alt="Kerry Raiford smiling in a tan suit and dark tie" width="1168" height="830">
   <div class="intro">
-    <h1 class="disp in" data-d="840">Kerry<br>Raiford</h1>
+    <h1 class="disp in" data-d="840">Kerry <br>Raiford</h1>
     <span class="label in" data-d="930">Founder and Multimedia Creative</span>
     <p class="in" data-d="1000">I turn ideas into <strong>brands, videos, graphics and apps.</strong></p>
   </div>
@@ -213,6 +227,7 @@ button.card{display:flex;flex-direction:column;align-items:stretch;font:inherit;
     <button class="stat in" type="button" data-d="1240" aria-label="$796K Donations raised. Donations I collected from the public, a mix of one time and recurring, for United Breast Cancer Foundation and Autism Spectrum Disorder Foundation."><b data-to="796" data-pre="$" data-end="K">$796K</b><span class="cap">Donations raised</span><span class="note" aria-hidden="true"><span class="typed"></span><span class="rest">Donations I collected from the public, a mix of one time and recurring, for United Breast Cancer Foundation and Autism Spectrum Disorder Foundation.</span></span></button>
   </div>
 </header>
+<a class="down" href="#work" aria-label="Scroll down to projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 
 <section id="work" aria-label="Projects">
   <div class="three">
@@ -296,9 +311,10 @@ function count(n,wait){cancelAnimationFrame(n.raf);const to=+n.dataset.to;put(n,
   const t0=performance.now()+wait;(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/900));put(n,to*(1-(1-k)**3));if(k<1)n.raf=requestAnimationFrame(f)})(performance.now())}
 const digits=t=>t.replace(/\d+(\.\d+)?/g,(d,f)=>`<i class="n" data-to="${d}" data-dec="${f?f.length-1:0}">${d}</i>`);
 let opening=true;
-const io=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{const el=e.target,on=e.isIntersecting,d=!on||calm?0:opening&&el.dataset.d?+el.dataset.d:(i++%9)*80;
+const io=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{const el=e.target,on=e.isIntersecting||(opening&&!!el.dataset.d),was=el.classList.contains('show'),d=!on||calm?0:opening&&el.dataset.d?+el.dataset.d:(i++%9)*80;
   el.style.transitionDelay=d+'ms';if(!on)el.classList.toggle('past',e.boundingClientRect.top<innerHeight/2);el.classList.toggle('show',on);
-  el.querySelectorAll('[data-to]').forEach(n=>on?count(n,d):cancelAnimationFrame(n.raf))});opening=false},{rootMargin:'-4% 0px -8%'});
+  el.querySelectorAll('[data-to]').forEach(n=>on?was||count(n,d):cancelAnimationFrame(n.raf))});opening=false},{rootMargin:matchMedia('(max-width: 920px)').matches?'-4% 0px 4%':'-4% 0px -8%'});
+setTimeout(()=>root.classList.add('ready'),calm?0:1700);addEventListener('scroll',()=>root.classList.toggle('moved',scrollY>24),{passive:true});
 document.querySelectorAll('.in,.fade').forEach(el=>{io.observe(el);el.addEventListener('transitionend',e=>{if(e.target===el)el.style.transitionDelay=''})});
 const info={
  traytor:['Traytor','Founder, 2022 to 2024, relaunch planned','<span class="motto">Betray the narrative.</span></p><p>It’s okay to be <strong>different from what’s around you.</strong> Embrace who you are, then <strong>keep growing</strong> into someone better.</p><p>That’s the message behind this streetwear brand. I did everything except sew the clothes.',['Created more than 20 pieces of clothing','Designed them in Procreate, Photoshop and Illustrator','Took measurements and recreated garments','Made the social videos, now past 2.8M views on TikTok']],
