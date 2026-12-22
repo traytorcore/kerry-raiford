@@ -61,7 +61,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }</style>
 <style>
-:root{--top:#47302A;--mid:#3D2D1E;--bot:#322C13;--card:rgba(255,236,222,.06);--line:rgba(255,236,222,.14);--ink:#F8EFE4;--ink2:#F4EEE7;--ink3:#CEBFAE;--accent:#E8C28B;--sel:#24170A;--big1:#E8C28B;--big2:rgba(232,194,139,.08);--focus:#9DBBFF;--sheet:#3D2D1E;--ease:cubic-bezier(.2,.75,.2,1);--ease-panel:cubic-bezier(.16,.84,.24,1)}
+:root{--top:#47302A;--mid:#3D2D1E;--bot:#322C13;--card:rgba(255,236,222,.06);--line:rgba(255,236,222,.14);--ink:#F8EFE4;--ink2:#D2BEA5;--ink3:#CEBFAE;--accent:#E8C28B;--sel:#24170A;--big1:#E8C28B;--big2:rgba(232,194,139,.08);--focus:#9DBBFF;--sheet:#3D2D1E;--ease:cubic-bezier(.2,.75,.2,1);--ease-panel:cubic-bezier(.16,.84,.24,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--bot)}
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font:15px/1.55 "Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink2);position:relative;transition:color .2s var(--ease)}
@@ -121,6 +121,7 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 .pair{display:grid;grid-template-columns:1fr 1.5fr;gap:16px}
 .bio{margin-bottom:16px;padding:40px 28px}.bio h2{margin-bottom:16px}
 .story{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}.story .say{grid-column:1/-1}
+.hl{color:var(--accent)}p strong{color:var(--ink);font-weight:600}
 .story .say{color:var(--ink);font-size:clamp(1.9rem,4.6vw,3.2rem);font-weight:700;line-height:1.04;letter-spacing:-.05em;text-wrap:balance;max-width:18em}
 .story p{color:var(--ink2);text-wrap:pretty;transition:opacity .48s var(--ease),translate .48s var(--ease)}
 .tile.show .story p{transition-delay:calc(160ms + var(--i,0)*90ms)}
@@ -198,7 +199,7 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
   <div class="intro">
     <h1 class="disp in" data-d="840">Kerry<br>Raiford</h1>
     <span class="label in" data-d="930">Founder and Multimedia Creative</span>
-    <p class="in" data-d="1000">I turn ideas into brands, videos, graphics and apps.</p>
+    <p class="in" data-d="1000">I turn ideas into <strong>brands, videos, graphics and apps.</strong></p>
   </div>
   <div class="stats">
     <button class="stat in" type="button" data-d="1060" aria-label="2.8M+ Views. Every public Traytor post added up: 549 on TikTok and 28 reels on Instagram. One video alone reached 987K."><b data-to="2.8" data-dec="1" data-end="M+">2.8M+</b><span class="cap">Views</span><span class="note" aria-hidden="true"><span class="typed"></span><span class="rest">Every public Traytor post added up: 549 on TikTok and 28 reels on Instagram. One video alone reached 987K.</span></span></button>
@@ -228,9 +229,9 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
   <div class="tile bio in">
     <h2>About me</h2>
     <div class="story">
-      <p class="say">My goal is to positively impact as many people as I can, from within.</p>
-      <p>I believe it always starts at the core. When a person grows on the inside, it shows in their work, their brand and everyone around them.</p>
-      <p>So everything I make is meant to leave someone better than it found them.</p>
+      <p class="say">My goal is to <span class="hl">positively impact</span> as many people as I can, <span class="hl">from within.</span></p>
+      <p>I believe it always <strong>starts at the core.</strong> When a person grows on the inside, it shows in their work, their brand and everyone around them.</p>
+      <p>So everything I make is meant to <strong>leave someone better</strong> than it found them.</p>
     </div>
   </div>
   <div class="pair">
@@ -247,7 +248,7 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 
 <section id="contact">
 <div class="work tile in">
-  <div><h2>Let’s work<br>together</h2><p>Open for freelance projects and collaborations.</p></div>
+  <div><h2>Let’s work<br><span class="hl">together</span></h2><p>Open for <strong>freelance projects</strong> and <strong>collaborations.</strong></p></div>
   <div class="rows">
     <a href="mailto:raifordkerry@gmail.com"><span class="label">Email</span><span>raifordkerry@gmail.com</span></a>
     <a href="https://www.linkedin.com/in/kerry-raiford-0454023a7/"><span class="label">LinkedIn</span><span>Kerry Raiford</span></a>
