@@ -81,7 +81,7 @@ nav{animation:settle .62s var(--ease) backwards}
 .pill{min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font:500 .72rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .3s var(--ease),background-color .2s var(--ease)}
 @media(hover:hover) and (pointer:fine){.pill:hover{transform:translateY(-2px)}} .pill:active{transform:scale(.978)}
 .pill.go{background:var(--accent);border-color:var(--accent);color:var(--sel);box-shadow:0 8px 24px -8px var(--accent)}
-.hero{position:relative;min-height:620px;overflow:hidden;overflow:clip visible}
+body{overflow-x:clip}.hero{position:relative;min-height:620px}
 .big{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:clamp(4.6rem,24vw,14.6rem);line-height:1.12;white-space:nowrap;letter-spacing:-.065em;padding-right:.1em;color:var(--ink);-webkit-mask-image:linear-gradient(#000 28%,rgb(0 0 0/.9) 40%,rgb(0 0 0/.7) 54%,rgb(0 0 0/.54) 68%,rgb(0 0 0/.42) 80%,rgb(0 0 0/.29) 88%,rgb(0 0 0/.13) 94%,transparent 100%);mask-image:linear-gradient(#000 28%,rgb(0 0 0/.9) 40%,rgb(0 0 0/.7) 54%,rgb(0 0 0/.54) 68%,rgb(0 0 0/.42) 80%,rgb(0 0 0/.29) 88%,rgb(0 0 0/.13) 94%,transparent 100%)}
 .big span{display:inline-block}
 /* same thin gap between every pair that used to collide: p o, r t, f o */
@@ -96,10 +96,10 @@ nav{animation:settle .62s var(--ease) backwards}
 .intro .label{margin:12px 0;display:block;font-size:.85rem}
 .intro p{font-size:.85rem}
 .stats{position:absolute;right:0;bottom:40px;width:150px}
-.stat{padding:14px 0;border-top:1px solid var(--line)}
+.stat{display:block;position:relative;width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 0;cursor:pointer}
 .stat b{display:block;font-weight:700;letter-spacing:-.05em;font-size:2.3rem;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
 .n{font-style:normal;display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
-.stat span{font:500 .68rem/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;display:block;margin-top:4px;text-transform:uppercase}
+.stat .cap{font:500 .68rem/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;display:block;margin-top:4px;text-transform:uppercase}
 section{padding:44px 0 0}
 h2{letter-spacing:-.04em;font:700 1.7rem/1.1 "Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-transform:lowercase;text-wrap:balance;margin-bottom:18px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -138,6 +138,19 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 @media(max-width:920px){.sheet{left:0;top:auto;bottom:0;width:100%;border-radius:28px 28px 0 0;transform:translateY(100%)}.open .sheet{transform:none}}
 .in{transition:opacity .48s var(--ease),transform .48s var(--ease)}
 .js .in:not(.show){opacity:0;transform:translateY(18px)}
+/* one number in focus: it grows and glows, the others step back, its note slides out and types */
+.stats{z-index:2}
+.stat::before{content:"";position:absolute;inset:-26px -34px -20px -44px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,183,84,.42),rgba(255,150,60,.14) 58%,transparent);opacity:0;scale:.6;pointer-events:none;transition:opacity .48s var(--ease),scale .62s var(--ease)}
+.stat b,.stat .cap{position:relative;transform-origin:0 60%;transition:transform .48s var(--ease),color .2s var(--ease)}
+.stat.on::before{opacity:1;scale:1}.stat.on b{transform:scale(1.14);color:#FFD08A}.stat.on .cap{transform:translateY(3px);color:var(--accent)}
+.stats.focus .stat.show:not(.on){opacity:.26}
+.stat:active b{transform:scale(1.08)}
+.note{position:absolute;right:calc(100% + 20px);top:50%;width:200px;padding:13px 15px;border-radius:16px;font-size:.8rem;line-height:1.5;color:var(--ink);background:rgba(44,30,19,.8);-webkit-backdrop-filter:blur(14px) saturate(175%);backdrop-filter:blur(14px) saturate(175%);box-shadow:0 0 0 1px rgba(232,194,139,.38),inset 0 1px 0 var(--line),0 18px 40px -14px rgba(20,12,6,.8);opacity:0;visibility:hidden;pointer-events:none;transform:translate(22px,-50%) scale(.95);transform-origin:100% 50%;transition:opacity .3s var(--ease),transform .48s var(--ease),visibility 0s .48s}
+.note::after{content:"";position:absolute;left:100%;top:50%;width:20px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:100% 50%;transition:transform .3s var(--ease)}
+.stat.on .note{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:0s}.stat.on .note::after{transform:none;transition-delay:.12s}
+.rest{visibility:hidden}.typed{position:relative}
+.typing .typed::after{content:"";position:absolute;width:2px;height:1.05em;margin:.2em 0 0 2px;background:var(--accent);box-shadow:0 0 10px 1px rgba(255,183,84,.8)}
+.hero.lean .me.show{translate:-24px 0}@media(max-width:1120px){.hero.lean .me.show{translate:-64px 0}.note{width:184px}}
 .js .big .in:not(.show){transform:translateY(34px)}.js .card.in:not(.show),.js .tile.in:not(.show){transform:translateY(40px)}
 .js .in.past:not(.show){transform:translateY(-18px)}
 /* pieces inside a tile follow it in, one after another, and leave together */
@@ -158,11 +171,12 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
  .me{transition:opacity .3s var(--ease),translate .9s var(--ease),scale .9s var(--ease)}
  .me{display:block;width:min(124%,640px);max-width:none;margin-inline:max(-12%,calc((100% - 640px)/2));margin-top:14vw;position:relative;left:0}
  .intro{max-width:none;bottom:0;margin-top:4px;position:relative}
+ .hero{overflow:hidden;overflow:clip visible}.stats.stats{position:relative;right:auto;bottom:auto}.stat.on b{transform:scale(1.05)}.stat{position:static}.stat::before{display:none}.note{left:0;right:0;top:calc(100% + 10px);width:auto;background:rgba(44,30,19,.94);transform:translateY(-10px) scale(.98);transform-origin:50% 0}.stat.on .note{transform:none}.note::after{display:none}.hero.lean .me.show{translate:0 0}
  .stats{width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
  .three,.pair,.story,.work{grid-template-columns:1fr}.story{gap:14px}.tile,.bio{border-radius:20px;padding:22px}
  .card{border-radius:20px}
 }
-@media(prefers-reduced-motion:reduce){.js .me:not(.show),.js .halo:not(.show){opacity:1;translate:none;scale:none}.js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*,.js .tile:not(.show) .story p,.sheet>*{opacity:1;translate:none}.js .card:not(.show) .pic img{translate:none}html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .in.in.in:not(.show){transform:none;opacity:1}.sheet,.scrim{transform:none!important}a.card:hover,button.card:hover,.pill:hover,.rows a:hover{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.js .me:not(.show),.js .halo:not(.show){opacity:1;translate:none;scale:none}.js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*,.js .tile:not(.show) .story p,.sheet>*{opacity:1;translate:none}.js .card:not(.show) .pic img{translate:none}html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .in.in.in:not(.show){transform:none;opacity:1}.sheet,.scrim{transform:none!important}.stat b,.stat .cap{transform:none!important}.hero.lean .me.show{translate:0 0}a.card:hover,button.card:hover,.pill:hover,.rows a:hover{transform:none!important}}
 </style>
 </head>
 <body>
@@ -187,9 +201,9 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
     <p class="in" data-d="1000">I turn ideas into brands, videos, graphics and apps.</p>
   </div>
   <div class="stats">
-    <div class="stat in" data-d="1060"><b data-to="2.8" data-dec="1" data-end="M+">2.8M+</b><span>Views</span></div>
-    <div class="stat in" data-d="1150"><b data-to="11" data-end="K+">11K+</b><span>Followers</span></div>
-    <div class="stat in" data-d="1240"><b data-to="796" data-pre="$" data-end="K">$796K</b><span>Pledged donations</span></div>
+    <button class="stat in" type="button" data-d="1060" aria-label="2.8M+ Views. Every public Traytor post added up: 549 on TikTok and 28 reels on Instagram. One video alone reached 987K."><b data-to="2.8" data-dec="1" data-end="M+">2.8M+</b><span class="cap">Views</span><span class="note" aria-hidden="true"><span class="typed"></span><span class="rest">Every public Traytor post added up: 549 on TikTok and 28 reels on Instagram. One video alone reached 987K.</span></span></button>
+    <button class="stat in" type="button" data-d="1150" aria-label="11K+ Followers. Traytor on TikTok and Instagram combined, built post by post with videos I made."><b data-to="11" data-end="K+">11K+</b><span class="cap">Followers</span><span class="note" aria-hidden="true"><span class="typed"></span><span class="rest">Traytor on TikTok and Instagram combined, built post by post with videos I made.</span></span></button>
+    <button class="stat in" type="button" data-d="1240" aria-label="$796K Pledged donations. Donations I collected from other people, a mix of one time and recurring, for United Breast Cancer Foundation and Autism Spectrum Disorder Foundation."><b data-to="796" data-pre="$" data-end="K">$796K</b><span class="cap">Pledged donations</span><span class="note" aria-hidden="true"><span class="typed"></span><span class="rest">Donations I collected from other people, a mix of one time and recurring, for United Breast Cancer Foundation and Autism Spectrum Disorder Foundation.</span></span></button>
   </div>
 </header>
 
@@ -273,6 +287,17 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b));$('#s
 addEventListener('keydown',e=>{if(e.key==='Escape')shut();
   if(e.key==='Tab'&&root.classList.contains('open')){const f=[...sheet.querySelectorAll('a,button')],a=document.activeElement;
     if(e.shiftKey&&(a===f[0]||a===sheet)){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&a===f.at(-1)){e.preventDefault();f[0].focus()}}});
+// the three numbers: hover, tab to or tap one and its note types out
+{const box=$('.stats'),all=[...box.querySelectorAll('.stat')],hero=$('.hero');let cur=null,raf=0;
+  const say=(el,k)=>{const t=el.querySelector('.typed'),r=el.querySelector('.rest'),s=t.textContent+r.textContent;t.textContent=s.slice(0,k);r.textContent=s.slice(k);return s.length};
+  const pick=el=>{if(el===cur)return;cancelAnimationFrame(raf);if(cur)cur.classList.remove('on','typing');cur=el;box.classList.toggle('focus',!!el);hero.classList.toggle('lean',!!el);if(!el)return;
+    el.classList.add('on');const n=say(el,0);if(calm){say(el,n);return}
+    el.classList.add('typing');const t0=performance.now()+200;let last=0;
+    (function f(t){const k=Math.min(n,Math.max(0,Math.floor((t-t0)/15)));if(k!==last)say(el,last=k);if(k<n)raf=requestAnimationFrame(f);else el.classList.remove('typing')})(performance.now())};
+  all.forEach(el=>{el.onpointerenter=e=>{if(e.pointerType==='mouse')pick(el)};el.onfocus=()=>{if(el.matches(':focus-visible'))pick(el)};el.onblur=()=>{if(cur===el&&!el.matches(':hover'))pick(null)};
+    el.onclick=()=>{if(!matchMedia('(hover: hover)').matches)pick(cur===el?null:el)}});
+  box.onpointerleave=e=>{if(e.pointerType==='mouse')pick(null)};
+  addEventListener('pointerdown',e=>{if(cur&&!box.contains(e.target))pick(null)});addEventListener('keydown',e=>{if(e.key==='Escape')pick(null)})}
 // slow depth in the opening, mouse only
 if(!calm&&matchMedia('(hover: hover) and (min-width: 921px)').matches){const h=$('.hero'),big=$('.big'),halo=$('.halo'),me=$('.me');big.style.transition='transform .48s cubic-bezier(.2,.75,.2,1)';
   h.onpointermove=e=>{const x=e.clientX/innerWidth-.5;big.style.transform=`translateX(${x*-18}px)`;halo.style.transform=`translateX(${x*50}px)`;me.style.transform=`translateX(calc(-50% + ${x*14}px))`};h.onpointerleave=()=>big.style.transform=halo.style.transform=me.style.transform=''}
