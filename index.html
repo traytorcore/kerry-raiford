@@ -231,6 +231,24 @@ button.card{display:flex;flex-direction:column;align-items:stretch;font:inherit;
   </div>
 </section>
 
+<section id="sites">
+  <h2 class="in">Website design</h2>
+  <div class="three">
+    <button class="card in" type="button" data-open="nails" aria-haspopup="dialog">
+      <span class="shot pic"><img src="site-nails.jpg" alt="Marlowe Nail Room home page with a bottle of red polish and a painted hand" width="1080" height="780"></span>
+      <span class="meta"><span><b>Marlowe Nail Room</b><small>Nail salon concept</small></span><em>Open</em></span>
+    </button>
+    <button class="card in" type="button" data-open="lawn" aria-haspopup="dialog">
+      <span class="shot pic"><img src="site-lawn.jpg" alt="Bayline Lawn Co. home page with a striped lawn in front of a white house" width="1080" height="780"></span>
+      <span class="meta"><span><b>Bayline Lawn Co.</b><small>Lawn care concept</small></span><em>Open</em></span>
+    </button>
+    <button class="card in" type="button" data-open="rooms" aria-haspopup="dialog">
+      <span class="shot pic"><img src="site-rooms.jpg" alt="Alder Row Interiors home page with a dark living room" width="1080" height="780"></span>
+      <span class="meta"><span><b>Alder Row Interiors</b><small>Interior design concept</small></span><em>Open</em></span>
+    </button>
+  </div>
+</section>
+
 <section id="about">
   <div class="tile bio in">
     <h2>About me</h2>
@@ -285,7 +303,10 @@ document.querySelectorAll('.in,.fade').forEach(el=>{io.observe(el);el.addEventLi
 const info={
  traytor:['Traytor','Founder, 2022 to 2024, relaunch planned','<span class="motto">Betray the narrative.</span></p><p>It’s okay to be <strong>different from what’s around you.</strong> Embrace who you are, then <strong>keep growing</strong> into someone better.</p><p>That’s the message behind this streetwear brand. I did everything except sew the clothes.',['Created more than 20 pieces of clothing','Designed them in Procreate, Photoshop and Illustrator','Took measurements and recreated garments','Made the social videos, now past 2.8M views on TikTok']],
  core:['Core','Founder, 2025 to present','The company behind my other work. Core helps people, brands and businesses strengthen themselves from within.',['Set the idea, name and direction','Home for the products I build, including Command Center']],
- cc:['<svg class="lock" role="img" aria-label="core" viewBox="0 0 386 120"><use href="#cclogo"/></svg>','Designer and builder','Command Center is an app that lets sales teams track how they are performing.',['Designed the interface','Built the working app','Shaped by my own time on a sales team'],'','',[['cc-reports.jpg',658,'Reports screen comparing weekly totals'],['cc-donations.jpg',578,'Donation chart for one week']]]};
+ cc:['<svg class="lock" role="img" aria-label="core" viewBox="0 0 386 120"><use href="#cclogo"/></svg>','Designer and builder','Command Center is an app that lets sales teams track how they are performing.',['Designed the interface','Built the working app','Shaped by my own time on a sales team'],'','',[['cc-reports.jpg',658,'Reports screen comparing weekly totals'],['cc-donations.jpg',578,'Donation chart for one week']],'Shown with made up people and numbers.'],
+ nails:['Marlowe Nail Room','Website concept','A playful site for a nail salon, where people <strong>try a color before they book.</strong>',['Ten polish shades to try on a drawn hand', 'Skin tones to match your own', 'Your favorite shade carries into the booking form'],'https://mobile-design-studies.glowingabbey16.chatgpt.site/nail-salon/','Visit the site',[['site-nails-2.jpg',900,'Gallery of nail looks with filters']],'Made up business. Photos, prices and reviews are samples.'],
+ lawn:['Bayline Lawn Co.','Website concept','A bold site for a lawn care company, built to <strong>get a quote fast.</strong>',['Drag a mower to cut the grass', 'A price range that updates as you choose', 'Before and after slider'],'https://mobile-design-studies.glowingabbey16.chatgpt.site/lawn-care/','Visit the site',[['site-lawn-2.jpg',900,'Before and after view of a front yard']],'Made up business. Photos, prices and reviews are samples.'],
+ rooms:['Alder Row Interiors','Website concept','A calm site for an interior designer, where <strong>the rooms do the talking.</strong>',['One room that moves from morning to dusk', 'Wall, wood and fabric sets to compare', 'Three design concepts with floor plans'],'https://mobile-design-studies.glowingabbey16.chatgpt.site/interior-design/','Visit the site',[['site-rooms-2.jpg',900,'Living room in morning light']],'Made up business. Photos, prices and reviews are samples.']};
 const sheet=$('#sheet');let from,ghost,runs=[],trip=0;
 // where the card sits compared with the window: how far, how small, and how much of the window shows
 function gap(c){const f=sheet.getBoundingClientRect(),k=Math.max(c.width/f.width,c.height/f.height),K=Math.max(f.width/c.width,f.height/c.height),phone=matchMedia('(max-width: 920px)').matches,base=phone?'translate(0px,0px)':'translate(-50%,-50%)',
@@ -302,8 +323,8 @@ function shrink(){sheet.classList.add('moving');const now=getComputedStyle(sheet
   runs.forEach(x=>x.cancel());const c=from.getBoundingClientRect(),g=gap(c),o={duration:520,easing:'cubic-bezier(.2,.75,.2,1)',fill:'both'};put0(c);
   runs=[sheet.animate([a,g.small],o),sheet.animate([{opacity:1},{opacity:0}],{duration:160,delay:330,fill:'both'}),ghost.animate([b,g.card],o),ghost.animate([{opacity:fade},{opacity:1}],{duration:240,delay:60,easing:'ease',fill:'both'}),ghost.querySelector('.meta').animate([{opacity:0},{opacity:1}],{duration:220,delay:220,easing:'ease',fill:'both'})];
   runs[0].finished.then(()=>{if(me===trip)land()}).catch(()=>{})}
-function open(b){const [t,r,p,l,u,c,g]=info[b.dataset.open];trip++;land();from=b;
-  sheet.innerHTML=`<span class="label">${digits(r)}</span><h2 id="st">${t}</h2><p>${p}</p>${g?`<div class="pics">${g.map(([f,h,a])=>`<img src="${f}" alt="${a}" width="1440" height="${h}">`).join('')}<small>Shown with made up people and numbers.</small></div>`:''}<ul>${l.map(x=>`<li>${digits(x)}</li>`).join('')}</ul><div class="acts">${u?`<a class="pill" href="${u}">${c}</a>`:''}<button class="pill" type="button" id="shut">Close</button></div>`;
+function open(b){const [t,r,p,l,u,c,g,note]=info[b.dataset.open];trip++;land();from=b;
+  sheet.innerHTML=`<span class="label">${digits(r)}</span><h2 id="st">${t}</h2><p>${p}</p>${g?`<div class="pics">${g.map(([f,h,a])=>`<img src="${f}" alt="${a}" width="1440" height="${h}">`).join('')}<small>${note}</small></div>`:''}<ul>${l.map(x=>`<li>${digits(x)}</li>`).join('')}</ul><div class="acts">${u?`<a class="pill go" href="${u}" target="_blank" rel="noopener">${c}</a>`:''}<button class="pill" type="button" id="shut">Close</button></div>`;
   [...sheet.children].forEach((c,i)=>c.style.setProperty('--i',i));sheet.scrollTop=0;sheet.offsetWidth;if(!calm)grow();root.classList.add('open');sheet.querySelectorAll('[data-to]').forEach(n=>count(n,180));$('#page').inert=true;$('#shut').onclick=shut;sheet.focus({preventScroll:true})}
 function shut(){if(!root.classList.contains('open'))return;root.classList.remove('open');if(ghost)shrink();$('#page').inert=false;from.focus({preventScroll:true})}
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b));$('#scrim').onclick=shut;
