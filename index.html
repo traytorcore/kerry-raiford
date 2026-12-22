@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kerry Raiford Portfolio</title>
 <meta name="description" content="Kerry Raiford, founder and multimedia creative in Mobile, Alabama. Video, design and print.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#47302A">
 <link rel="canonical" href="https://traytorcore.github.io/kerry-raiford/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -60,13 +62,10 @@
 }</style>
 <style>
 :root{--top:#47302A;--mid:#3D2D1E;--bot:#322C13;--card:rgba(255,236,222,.06);--line:rgba(255,236,222,.14);--ink:#F8EFE4;--ink2:#F4EEE7;--ink3:#CEBFAE;--accent:#E8C28B;--sel:#24170A;--big1:#E8C28B;--big2:rgba(232,194,139,.08);--focus:#9DBBFF;--sheet:#3D2D1E;--ease:cubic-bezier(.2,.75,.2,1);--ease-panel:cubic-bezier(.16,.84,.24,1)}
-:root[data-theme="light"]{--top:#F8F0EA;--mid:#F0E5D4;--bot:#E6DCBA;--card:rgba(255,255,255,.62);--line:rgba(43,30,20,.14);--ink:#2B1E14;--ink2:#4A3A2B;--ink3:#6B5A48;--accent:#78521F;--sel:#FFFFFF;--focus:#2D5BD0;--sheet:#F8F0EA;--big1:#78521F;--big2:rgba(120,82,31,.08)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--bot)}
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font:15px/1.55 "Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink2);position:relative;transition:color .2s var(--ease)}
-body::before,body::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#47302A,#3D2D1E,#322C13)}
-body::after{background:linear-gradient(#F8F0EA,#F0E5D4,#E6DCBA);opacity:0;transition:opacity .48s var(--ease)}
-[data-theme="light"] body::after{opacity:1}
+body::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#47302A,#3D2D1E,#322C13)}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:12px}
 .skip{position:absolute;left:16px;top:8px;z-index:9;transform:translateY(-200%);transition:transform .3s var(--ease)}.skip:focus{transform:none}
 .page{max-width:1000px;margin:0 auto;padding:0 28px}
@@ -75,6 +74,9 @@ a{color:inherit;text-decoration:none}
 .label{font:500 .72rem/1.5 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .tile{background:var(--card);border-radius:28px;padding:28px;box-shadow:inset 0 1px 0 var(--line)}
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0}
+@keyframes settle{from{opacity:0;transform:translateY(-14px)}}
+nav{animation:settle .62s var(--ease) backwards}
+.logo{width:132px;height:auto;color:var(--ink);display:block}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .pill{min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font:500 .72rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .3s var(--ease),background-color .2s var(--ease)}
 @media(hover:hover) and (pointer:fine){.pill:hover{transform:translateY(-2px)}} .pill:active{transform:scale(.978)}
@@ -95,6 +97,7 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-
 .stats{position:absolute;right:0;bottom:40px;width:150px}
 .stat{padding:14px 0;border-top:1px solid var(--line)}
 .stat b{display:block;font-weight:700;letter-spacing:-.05em;font-size:2.3rem;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
+.n{font-style:normal;display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
 .stat span{font:500 .68rem/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;display:block;margin-top:4px;text-transform:uppercase}
 section{padding:44px 0 0}
 h2{letter-spacing:-.04em;font:700 1.7rem/1.1 "Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-transform:lowercase;text-wrap:balance;margin-bottom:18px}
@@ -112,6 +115,11 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 .meta b{display:block;color:var(--ink);font-size:1rem;letter-spacing:-.02em}
 .meta small{font-size:.75rem;color:var(--ink3)}
 .edu{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center}.edu h2{margin-bottom:14px}.edu .chips{margin-top:0}
+.bio{margin-bottom:16px;padding:40px 28px}.bio h2{margin-bottom:16px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}.story .say,.story .label{grid-column:1/-1}
+.story .say{color:var(--ink);font-size:clamp(1.9rem,4.6vw,3.2rem);font-weight:700;line-height:1.04;letter-spacing:-.05em;text-wrap:balance;max-width:18em}.story .label{color:var(--accent)}
+.story p{color:var(--ink2);text-wrap:pretty;transition:opacity .48s var(--ease),translate .48s var(--ease)}
+.tile.show .story p{transition-delay:calc(160ms + var(--i,0)*90ms)}
 .edu b{color:var(--ink);display:block;font-size:.9rem}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .chips span{background:var(--card);border-radius:999px;padding:5px 11px;font-size:.74rem;color:var(--ink)}
@@ -131,7 +139,7 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 /* pieces inside a tile follow it in, one after another, and leave together */
 .chips span{transition:opacity .36s var(--ease),translate .48s var(--ease)}
 .bars i{transform-origin:bottom;transition:transform .48s var(--ease)}
-.js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*{opacity:0;translate:0 14px}
+.js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*,.js .tile:not(.show) .story p{opacity:0;translate:0 14px}
 .js .card:not(.show) .bars i{transform:scaleY(.06)}
 .tile.show .chips span{transition-delay:calc(160ms + var(--i,0)*35ms)}
 .tile.show .rows>*{transition-delay:0s,calc(160ms + var(--i,0)*90ms),calc(160ms + var(--i,0)*90ms)}
@@ -149,21 +157,20 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
  .me{display:block;width:min(124%,640px);max-width:none;margin-inline:max(-12%,calc((100% - 640px)/2));margin-top:7vw;position:relative;left:0}
  .intro{max-width:none;bottom:0;margin-top:4px;position:relative}
  .stats{width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
- .three,.edu,.work{grid-template-columns:1fr}.edu{gap:18px}.tile{border-radius:20px;padding:22px}
+ .three,.edu,.story,.work{grid-template-columns:1fr}.story{gap:14px}.edu{gap:18px}.tile,.bio{border-radius:20px;padding:22px}
  .card{border-radius:20px}
 }
-@media(prefers-reduced-motion:reduce){.js .me:not(.show),.js .halo:not(.show){opacity:1;translate:none;scale:none}.js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*,.sheet>*{opacity:1;translate:none}.js .card:not(.show) .bars i{transform:none}html{scroll-behavior:auto}*{transition-duration:.01ms!important;transition-delay:0s!important}.js .in.in.in:not(.show){transform:none;opacity:1}.sheet,.scrim{transform:none!important}a.card:hover,button.card:hover,.pill:hover,.rows a:hover{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.js .me:not(.show),.js .halo:not(.show){opacity:1;translate:none;scale:none}.js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*,.js .tile:not(.show) .story p,.sheet>*{opacity:1;translate:none}.js .card:not(.show) .bars i{transform:none}html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .in.in.in:not(.show){transform:none;opacity:1}.sheet,.scrim{transform:none!important}a.card:hover,button.card:hover,.pill:hover,.rows a:hover{transform:none!important}}
 </style>
 </head>
 <body>
 <a class="pill skip" href="#work">Skip to projects</a>
 <div class="page" id="page">
 <nav aria-label="Main">
-  <div><div class="label">Multimedia Creative</div><div>Founder of Traytor and Core</div></div>
+  <svg class="logo" role="img" aria-label="Core" viewBox="0 0 156.3 28.6"><path fill="currentColor" fill-rule="evenodd" d="M30.7 .18A26.5 14.3 0 1 0 30.7 28.42V24.45A19.5 10.4 0 1 1 30.7 4.15ZM41.5 14.3a17.75 14.3 0 1 0 35.5 0a17.75 14.3 0 1 0-35.5 0ZM46.25 14.3a13 10.4 0 1 1 26 0a13 10.4 0 1 1-26 0ZM90.8 28.4V14.4A26 14.4 0 0 1 116.8 0V3.9A18.9 10.5 0 0 0 97.9 14.4V28.4ZM129.7 .8H156.3V4.9H129.7ZM129.7 12.1H152.6V16.1H134.9V23.4H156.3V27.5H129.7Z"/></svg>
   <div class="tabs">
     <a class="pill" href="#work">Work</a><a class="pill" href="#about">About</a>
     <a class="pill go" href="#contact">Hire me</a>
-    <button class="pill" id="theme" type="button" aria-label="Switch between light and dark">Theme</button>
   </div>
 </nav>
 
@@ -176,11 +183,11 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
     <span class="hi in" data-d="760">Hello, I’m</span>
     <h1 class="disp in" data-d="840">Kerry<br>Raiford</h1>
     <span class="label in" data-d="930">Founder and Multimedia Creative</span>
-    <p class="in" data-d="1000">I make video, design and print that make a stranger stop, listen and care. Based in Mobile, Alabama.</p>
+    <p class="in" data-d="1000">I take ideas from a sketch to something people can watch, wear or use. Brands, videos, graphics, print and apps, all by one person.</p>
   </div>
   <div class="stats">
-    <div class="stat in" data-d="1060"><b data-to="780" data-end="K+">780K+</b><span>TikTok views</span></div>
-    <div class="stat in" data-d="1150"><b data-to="10" data-end="K+">10K+</b><span>Followers combined</span></div>
+    <div class="stat in" data-d="1060"><b data-to="2.8" data-dec="1" data-end="M+">2.8M+</b><span>Views</span></div>
+    <div class="stat in" data-d="1150"><b data-to="11" data-end="K+">11K+</b><span>Followers</span></div>
     <div class="stat in" data-d="1240"><b data-to="796" data-pre="$" data-end="K">$796K</b><span>Pledged donations</span></div>
   </div>
 </header>
@@ -203,9 +210,18 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 </section>
 
 <section id="about">
+  <div class="tile bio in">
+    <h2>About me</h2>
+    <div class="story">
+      <p class="say">My goal is to positively impact as many people as I can, from within.</p>
+      <p>I believe it always starts at the core. When a person grows on the inside, it shows in their work, their brand and everyone around them.</p>
+      <p>So everything I make is meant to leave someone better than it found them.</p>
+      <p class="label">Eternal Elevation</p>
+    </div>
+  </div>
   <div class="tile edu in">
     <div><h2>Education and skills</h2>
-    <b>Associate of Science</b>Bishop State Community College<br><span class="label">2023 to 2025, GPA 3.8</span></div>
+    <b>Associate of Science</b>Bishop State Community College<br><span class="label"><i class="n" data-to="2023">2023</i> to <i class="n" data-to="2025">2025</i>, GPA <i class="n" data-to="3.8" data-dec="1">3.8</i></span></div>
     <div class="chips"><span>Short form video</span><span>DaVinci Resolve</span><span>Captions</span><span>Graphic design</span><span>Procreate</span><span>Print</span><span>Brand identity</span><span>Social media</span><span>Apparel design</span><span>Sales</span><span>Leadership</span></div>
   </div>
 </section>
@@ -227,23 +243,26 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 <script>
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement,$=q=>document.querySelector(q);
 // opening plays on a set clock, everything after it cascades as it scrolls in and leaves the way it is heading
-document.querySelectorAll('.chips,.rows,.bars').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+document.querySelectorAll('.chips,.rows,.bars,.story').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+// every number counts up from zero each time it comes into view; its width is held so the line never shifts
+const put=(n,v)=>n.textContent=(n.dataset.pre||'')+(n.dataset.sep?Math.round(v).toLocaleString('en-US'):v.toFixed(n.dataset.dec||0))+(n.dataset.end||'');
+function count(n,wait){cancelAnimationFrame(n.raf);const to=+n.dataset.to;put(n,to);if(calm)return;
+  if(n.matches('.n')){n.style.minWidth='';n.style.minWidth=n.offsetWidth+'px'}
+  const t0=performance.now()+wait;(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/900));put(n,to*(1-(1-k)**3));if(k<1)n.raf=requestAnimationFrame(f)})(performance.now())}
+const digits=t=>t.replace(/\d+(\.\d+)?/g,(d,f)=>`<i class="n" data-to="${d}" data-dec="${f?f.length-1:0}">${d}</i>`);
 let opening=true;
 const io=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{const el=e.target,on=e.isIntersecting,d=!on||calm?0:opening&&el.dataset.d?+el.dataset.d:(i++%9)*80;
   el.style.transitionDelay=d+'ms';if(!on)el.classList.toggle('past',e.boundingClientRect.top<innerHeight/2);el.classList.toggle('show',on);
-  const n=el.querySelector('[data-to]');if(!n)return;cancelAnimationFrame(n.raf);if(!on||calm)return;const to=+n.dataset.to,t0=performance.now()+d;
-  (function f(t){const k=Math.max(0,Math.min(1,(t-t0)/900));n.textContent=(n.dataset.pre||'')+Math.round(to*(1-(1-k)**3))+n.dataset.end;if(k<1)n.raf=requestAnimationFrame(f)})(performance.now())});opening=false},{rootMargin:'-4% 0px -8%'});
+  el.querySelectorAll('[data-to]').forEach(n=>on?count(n,d):cancelAnimationFrame(n.raf))});opening=false},{rootMargin:'-4% 0px -8%'});
 document.querySelectorAll('.in,.fade').forEach(el=>{io.observe(el);el.addEventListener('transitionend',e=>{if(e.target===el)el.style.transitionDelay=''})});
-try{root.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}
-$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
 const info={
- traytor:['Traytor','Founder, 2022 to 2024, relaunch planned','A streetwear brand built on one line: betray the narrative. I did everything except sew the clothes.',['Designed pieces in Procreate and created the graphics','Took measurements and recreated garments','Made the social videos, now past 780K views on TikTok'],'https://www.tiktok.com/@traytor_','See the TikTok'],
+ traytor:['Traytor','Founder, 2022 to 2024, relaunch planned','A streetwear brand built on one line: betray the narrative. I did everything except sew the clothes.',['Designed pieces in Procreate and created the graphics','Took measurements and recreated garments','Made the social videos, now past 2.8M views on TikTok'],'https://www.tiktok.com/@traytor_','See the TikTok'],
  core:['Core','Founder, 2025 to present','The company behind my other work. Core helps people, brands and businesses strengthen themselves from within.',['Set the idea, name and direction','Home for the products I build, including Command Center']],
  cc:['Command Center','Designer and builder','An app that lets sales teams track how they are performing.',['Designed the interface','Built the working app','Shaped by my own time on a sales team']]};
 const sheet=$('#sheet');let from;
 function open(b){const [t,r,p,l,u,c]=info[b.dataset.open];from=b;
-  sheet.innerHTML=`<span class="label">${r}</span><h2 id="st">${t}</h2><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="acts">${u?`<a class="pill" href="${u}">${c}</a>`:''}<button class="pill" type="button" id="shut">Close</button></div>`;
-  [...sheet.children].forEach((c,i)=>c.style.setProperty('--i',i));sheet.offsetWidth;root.classList.add('open');$('#page').inert=true;$('#shut').onclick=shut;sheet.focus({preventScroll:true})}
+  sheet.innerHTML=`<span class="label">${digits(r)}</span><h2 id="st">${t}</h2><p>${p}</p><ul>${l.map(x=>`<li>${digits(x)}</li>`).join('')}</ul><div class="acts">${u?`<a class="pill" href="${u}">${c}</a>`:''}<button class="pill" type="button" id="shut">Close</button></div>`;
+  [...sheet.children].forEach((c,i)=>c.style.setProperty('--i',i));sheet.offsetWidth;root.classList.add('open');sheet.querySelectorAll('[data-to]').forEach(n=>count(n,180));$('#page').inert=true;$('#shut').onclick=shut;sheet.focus({preventScroll:true})}
 function shut(){if(!root.classList.contains('open'))return;root.classList.remove('open');$('#page').inert=false;from.focus({preventScroll:true})}
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b));$('#scrim').onclick=shut;
 addEventListener('keydown',e=>{if(e.key==='Escape')shut();
