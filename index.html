@@ -117,14 +117,14 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 .meta{display:flex;gap:14px;align-items:center;padding:18px 20px 20px}
 .meta b{display:block;color:var(--ink);font-size:1rem;letter-spacing:-.02em}
 .meta small{font-size:.75rem;color:var(--ink3)}
-.edu{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center}.edu h2{margin-bottom:14px}.edu .chips{margin-top:0}
+.pair{display:grid;grid-template-columns:1fr 1.5fr;gap:16px}
 .bio{margin-bottom:16px;padding:40px 28px}.bio h2{margin-bottom:16px}
-.story{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}.story .say,.story .label{grid-column:1/-1}
-.story .say{color:var(--ink);font-size:clamp(1.9rem,4.6vw,3.2rem);font-weight:700;line-height:1.04;letter-spacing:-.05em;text-wrap:balance;max-width:18em}.story .label{color:var(--accent)}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}.story .say{grid-column:1/-1}
+.story .say{color:var(--ink);font-size:clamp(1.9rem,4.6vw,3.2rem);font-weight:700;line-height:1.04;letter-spacing:-.05em;text-wrap:balance;max-width:18em}
 .story p{color:var(--ink2);text-wrap:pretty;transition:opacity .48s var(--ease),translate .48s var(--ease)}
 .tile.show .story p{transition-delay:calc(160ms + var(--i,0)*90ms)}
 .edu b{color:var(--ink);display:block;font-size:.9rem}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips span{background:var(--card);border-radius:999px;padding:5px 11px;font-size:.74rem;color:var(--ink)}
 .work{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center}#contact{padding-bottom:48px}.rows>:last-child{border:0}
 .work h2{font-size:3rem;line-height:.95;letter-spacing:-.055em}
@@ -158,7 +158,7 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
  .me{display:block;width:min(124%,640px);max-width:none;margin-inline:max(-12%,calc((100% - 640px)/2));margin-top:14vw;position:relative;left:0}
  .intro{max-width:none;bottom:0;margin-top:4px;position:relative}
  .stats{width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
- .three,.edu,.story,.work{grid-template-columns:1fr}.story{gap:14px}.edu{gap:18px}.tile,.bio{border-radius:20px;padding:22px}
+ .three,.pair,.story,.work{grid-template-columns:1fr}.story{gap:14px}.tile,.bio{border-radius:20px;padding:22px}
  .card{border-radius:20px}
 }
 @media(prefers-reduced-motion:reduce){.js .me:not(.show),.js .halo:not(.show){opacity:1;translate:none;scale:none}.js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*,.js .tile:not(.show) .story p,.sheet>*{opacity:1;translate:none}.js .card:not(.show) .pic img{translate:none}html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .in.in.in:not(.show){transform:none;opacity:1}.sheet,.scrim{transform:none!important}a.card:hover,button.card:hover,.pill:hover,.rows a:hover{transform:none!important}}
@@ -217,13 +217,17 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
       <p class="say">My goal is to positively impact as many people as I can, from within.</p>
       <p>I believe it always starts at the core. When a person grows on the inside, it shows in their work, their brand and everyone around them.</p>
       <p>So everything I make is meant to leave someone better than it found them.</p>
-      <p class="label">Eternal Elevation</p>
     </div>
   </div>
+  <div class="pair">
   <div class="tile edu in">
-    <div><h2>Education and skills</h2>
-    <b>Associate of Science</b>Bishop State Community College<br><span class="label"><i class="n" data-to="2023">2023</i> to <i class="n" data-to="2025">2025</i>, GPA <i class="n" data-to="3.8" data-dec="1">3.8</i></span></div>
+    <h2>Education</h2>
+    <b>Associate of Science</b>Bishop State Community College<br><span class="label"><i class="n" data-to="2023">2023</i> to <i class="n" data-to="2025">2025</i>, GPA <i class="n" data-to="3.8" data-dec="1">3.8</i></span>
+  </div>
+  <div class="tile in">
+    <h2>Skills</h2>
     <div class="chips"><span>Short form video</span><span>DaVinci Resolve</span><span>Captions</span><span>Graphic design</span><span>Procreate</span><span>Print</span><span>Brand identity</span><span>Social media</span><span>Apparel design</span><span>Sales</span><span>Leadership</span></div>
+  </div>
   </div>
 </section>
 
