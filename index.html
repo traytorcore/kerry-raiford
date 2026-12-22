@@ -102,23 +102,14 @@ body{overflow-x:clip}.hero{position:relative;min-height:620px}
 .stat .cap{font:500 .68rem/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;display:block;margin-top:4px;text-transform:uppercase}
 section{padding:44px 0 0}
 h2{letter-spacing:-.04em;font:700 1.7rem/1.1 "Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-transform:lowercase;text-wrap:balance;margin-bottom:18px}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:var(--card);border:0;border-radius:28px;padding:0;overflow:hidden;box-shadow:inset 0 1px 0 var(--line)}
-button.card{display:flex;flex-direction:column;align-items:stretch;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
-@media(hover:hover) and (pointer:fine){button.card.show:hover{transform:translateY(-4px)}}button.card.show:active{transform:scale(.978)}
-.meta em{margin-left:auto;font-style:normal;font-size:.75rem;font-weight:600;color:var(--accent)}
 .shot{flex:none;height:210px;display:grid;place-items:center;text-align:center;background:linear-gradient(140deg,#5A3D2E,#24190F);color:#F8EFE4;padding:12px}
 .shot .disp{display:block;color:#F8EFE4;font-size:2.9rem;line-height:1.1}
 .shot.ink{background:#000}
+.shot.pic{display:block}.pic img{display:block}
 .shot .mark{display:block;width:min(172px,62%);height:auto}
-.shot.pic{display:block;padding:20px 20px 0;overflow:hidden}
-.pic img{display:block;width:100%;height:auto;border-radius:12px 12px 0 0;box-shadow:0 0 0 1px var(--line),0 14px 30px -8px rgba(20,12,6,.7);transition:translate .62s var(--ease) .16s}
-.js .card:not(.show) .pic img{translate:0 36px}
 .pics{display:grid;gap:12px;margin:18px 0 4px}.pics img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--line)}.pics small{color:var(--ink3);font-size:.8rem}
-.meta{display:flex;gap:14px;align-items:center;padding:18px 20px 20px}
-.meta b{display:block;color:var(--ink);font-size:1rem;letter-spacing:-.02em}
 .lock{display:block;height:25px;width:auto}.sheet .lock{height:46px;margin:8px 0 14px}
-.meta small{font-size:.75rem;color:var(--ink3)}
 .pair{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
 .bio{margin-bottom:16px;padding:40px 28px}.bio h2{margin-bottom:16px}
 .story{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}.story .say{grid-column:1/-1}
@@ -138,12 +129,42 @@ button.card{display:flex;flex-direction:column;align-items:stretch;font:inherit;
 .open .scrim,.open .sheet,.sheet.up{opacity:1;visibility:visible;transition-delay:0s}
 /* the card itself grows into the window: .ghost is its moving copy, .away its empty place, the other two step back */
 .sheet{scrollbar-width:thin;scrollbar-color:rgba(232,194,139,.45) transparent}.sheet.moving{scrollbar-color:transparent transparent}
-.ghost{position:fixed;z-index:22;margin:0;pointer-events:none;transition:none!important}.card.away{opacity:0!important;transform:none!important;transition:none!important}
-.open .three .card.show:not(.away){transform:scale(.95)}
+.ghost{position:fixed;z-index:22;margin:0;pointer-events:none;transition:none!important}.card.away{opacity:0!important;transition:none!important}
+.open .fanned .card:not(.away){opacity:.45}
 .sheet h2{font-size:2.6rem;letter-spacing:-.055em;margin:4px 0 10px}.sheet ul{margin:14px 0 22px 18px}.sheet li{margin-bottom:6px}.sheet p+p{margin-top:10px}.motto{display:block;color:var(--accent);font-size:1.45rem;font-weight:700;line-height:1.15;letter-spacing:-.035em}.sheet:focus{outline:none}.sheet .acts{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:920px){.sheet{left:0;top:auto;bottom:0;width:100%;border-radius:28px 28px 0 0;transform:none}}
 .in{transition:opacity .48s var(--ease),transform .48s var(--ease)}
 .js .in:not(.show){opacity:0;transform:translateY(18px)}
+/* a folder holds three cards. Closed: the cards peek over its front. .fanned: the folder drops away and they spread */
+.folders{--paper:#F4EADD;--pink:#2A1B0F;--ptan:#6E5640;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.folder{container-type:inline-size;position:relative;aspect-ratio:690/648;max-width:480px;margin-inline:auto;width:100%}
+.back,.front{position:absolute;inset:0;transition:opacity .36s var(--ease),translate .62s var(--ease-panel),scale .62s var(--ease-panel)}
+.back{border-radius:13cqw;background:var(--paper);box-shadow:0 24px 50px -22px rgba(20,12,6,.85)}
+.back::after{content:"";position:absolute;inset:2.5cqw;border-radius:10.5cqw;background:linear-gradient(#24190F,#3A281B)}
+.front{color:var(--ptan);z-index:2;pointer-events:none}
+.front svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--paper)}
+.tab,.foot{position:absolute;left:7.2cqw;right:8.5cqw}.tab{top:31cqw}.tab h2{color:var(--pink);font-size:clamp(1.1rem,4.9cqw,1.5rem);margin:0 0 .2em;max-width:36cqw;white-space:nowrap}.tab span{font-size:clamp(.85rem,3.5cqw,1rem)}
+.foot{bottom:7.5cqw;display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(.85rem,3.5cqw,1rem)}.foot b{color:var(--pink);font-size:clamp(2.4rem,10.5cqw,3.2rem);line-height:1;letter-spacing:-.05em;margin-right:.08em}.foot strong{color:var(--pink);font-weight:600}
+.fan{position:absolute;inset:0;z-index:1}
+.folder .card{position:absolute;left:31.5cqw;top:15cqw;width:37cqw;height:37cqw;display:block;overflow:visible;background:none;box-shadow:none;border-radius:7cqw;transform:translate(0,var(--y)) scale(var(--s));pointer-events:none;-webkit-tap-highlight-color:transparent;transition:transform .72s var(--ease-panel),opacity .3s var(--ease)}
+.card:nth-child(1){--y:7cqw;--s:1.95;--fx:-27.5cqw;--fy:3cqw;--r:-14deg}.card:nth-child(2){--y:13.75cqw;--s:2.04;--fx:-1cqw;--fy:-3cqw;--r:-2deg}.card:nth-child(3){--y:20.5cqw;--s:2.13;--fx:27.5cqw;--fy:3.5cqw;--r:15deg}
+.fanned .card{transform:translate(var(--fx),var(--fy)) rotate(var(--r));pointer-events:auto}.fanned .card:nth-child(2){transition-delay:50ms}.fanned .card:nth-child(3){transition-delay:100ms}
+.face{display:block;width:100%;height:100%;border:.65cqw solid #F4EADD;border-radius:4.4cqw;background:#F4EADD;box-shadow:0 14px 30px -10px rgba(20,12,6,.75);transition:transform .36s var(--ease),box-shadow .36s var(--ease),border-width .62s var(--ease),border-radius .62s var(--ease)}.fanned .face{border-width:1.7cqw;border-radius:7cqw}.fanned .shot{border-radius:5.2cqw}
+.face .shot{transition:border-radius .62s var(--ease);height:100%;border-radius:3.7cqw;padding:0;overflow:hidden}.face .mark{width:19cqw;transition:translate .72s var(--ease-panel)}.fanned .card:nth-child(-n+2) .mark{translate:-4cqw 0}
+.face .pic img,.top .pic img{width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:0;box-shadow:none;translate:none!important}
+.fanned .card.on .face{transform:translateY(-4cqw) scale(1.03);box-shadow:0 26px 40px -14px rgba(20,12,6,.85)}.fanned .card:active .face{transform:translateY(-3cqw) scale(.99)}
+.cap2{position:absolute;left:0;right:0;top:64.5cqw;z-index:3;text-align:center;opacity:0;visibility:hidden;translate:0 16px;transition:opacity .3s var(--ease),translate .48s var(--ease),visibility 0s .48s}
+.cap2 p{margin-bottom:12px}.cap2 b{display:block;color:var(--ink);font-size:1.25rem;line-height:1.25;letter-spacing:-.03em}.cap2 small{font-size:.9rem;color:var(--ink2)}.cap2 .pill{gap:10px}.cap2 .pill svg{width:16px;height:16px}
+.fanned .cap2{opacity:1;visibility:visible;translate:0 0;transition-delay:.16s,.16s,0s}
+.fanned .front{opacity:0;translate:0 22%;visibility:hidden;transition:opacity .36s var(--ease),translate .62s var(--ease-panel),visibility 0s .62s}.fanned .back{opacity:0;scale:.92}
+.folder:not(.fanned){cursor:pointer}
+@media(max-width:700px){.folders{grid-template-columns:1fr}#sites{padding-top:28px}}
+/* the opened card: cream, picture on top, quiet label, muted text with dark key words */
+.sheet{--ink:#2A1B0F;--ink2:#6E5640;--ink3:#6E5640;--line:rgba(60,38,20,.16);--card:rgba(60,38,20,.07);--focus:#2F5FD0;--sheet:#F4EADD;padding:12px 12px 26px;border:0;border-radius:40px;color:var(--ink2);scrollbar-color:rgba(110,86,64,.45) transparent;box-shadow:0 40px 90px -30px rgba(10,6,2,.9)}
+.sheet>:not(.top){margin-left:22px;margin-right:22px}.top{border-radius:30px;overflow:hidden;box-shadow:0 14px 26px -14px rgba(60,38,20,.6);margin-bottom:24px}.top .shot{height:auto;aspect-ratio:1.6;padding:0}.top .mark{width:46%}
+.sheet>.top{opacity:1!important;translate:none!important}.sheet .label{display:block;color:var(--ink2)}.sheet .lead{font-size:1.35rem;line-height:1.28;letter-spacing:-.03em;font-weight:600;text-wrap:pretty}.sheet .lead strong,.sheet .lead .motto{color:var(--ink);font-weight:700}.sheet .lead .motto{margin-bottom:4px}
+.sheet .pill.go{--accent:#E8C28B}.sheet ul{margin-left:40px}
+@media(max-width:920px){.sheet{border-radius:32px 32px 0 0;padding:10px 10px 22px}.top{border-radius:23px}.sheet>:not(.top){margin-left:14px;margin-right:14px}.sheet ul{margin-left:32px}}
 /* one number in focus: it grows and glows, the others step back, its note slides out and types */
 .stats{z-index:2}
 /* a floating invitation: comes up once the opening has scrolled by, tucks away at the contact section */
@@ -165,7 +186,7 @@ button.card{display:flex;flex-direction:column;align-items:stretch;font:inherit;
 .rest{visibility:hidden}.typed{position:relative}
 .typing .typed::after{content:"";position:absolute;width:2px;height:1.05em;margin:.2em 0 0 2px;background:var(--accent);box-shadow:0 0 10px 1px rgba(255,183,84,.8)}
 .hero.lean .me.show{translate:-24px 0}@media(max-width:1120px){.hero.lean .me.show{translate:-64px 0}.note{width:184px}}
-.js .big .in:not(.show){transform:translateY(34px)}.js .card.in:not(.show),.js .tile.in:not(.show){transform:translateY(40px)}
+.js .big .in:not(.show){transform:translateY(34px)}.js .tile.in:not(.show){transform:translateY(40px)}
 .js .in.past:not(.show){transform:translateY(-18px)}
 /* pieces inside a tile follow it in, one after another, and leave together */
 .chips span{transition:opacity .36s var(--ease),translate .48s var(--ease)}
@@ -197,10 +218,9 @@ button.card{display:flex;flex-direction:column;align-items:stretch;font:inherit;
   .stats.stats{margin-top:auto;padding-top:14px}.stat{padding:12px 0 0}
   .note{top:auto;bottom:calc(100% + 2px);transform:translateY(10px) scale(.98);transform-origin:50% 100%}
  }
- .three,.pair,.story,.work{grid-template-columns:1fr}.story{gap:14px}.tile,.bio{border-radius:20px;padding:22px}
- .card{border-radius:20px}
+ .pair,.story,.work{grid-template-columns:1fr}.story{gap:14px}.tile,.bio{border-radius:20px;padding:22px}
 }
-@media(prefers-reduced-motion:reduce){.js .me:not(.show),.js .halo:not(.show){opacity:1;translate:none;scale:none}.js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*,.js .tile:not(.show) .story p,.sheet>*{opacity:1;translate:none}.js .card:not(.show) .pic img{translate:none}html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .in.in.in:not(.show){transform:none;opacity:1}.stat b,.stat .cap{transform:none!important}.hero.lean .me.show{translate:0 0}a.card:hover,button.card:hover,.pill:hover,.rows a:hover{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.js .me:not(.show),.js .halo:not(.show){opacity:1;translate:none;scale:none}.js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*,.js .tile:not(.show) .story p,.sheet>*{opacity:1;translate:none}html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .in.in.in:not(.show){transform:none;opacity:1}.stat b,.stat .cap{transform:none!important}.hero.lean .me.show{translate:0 0}.fanned .card.on .face,.pill:hover,.rows a:hover{transform:none!important}}
 </style>
 </head>
 <body>
@@ -234,40 +254,40 @@ button.card{display:flex;flex-direction:column;align-items:stretch;font:inherit;
 <a class="pill go hire" href="#contact">Let’s work together</a>
 <a class="down" href="#work" aria-label="Scroll down to projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 
-<section id="work" aria-label="Projects">
-  <div class="three">
-    <button class="card in" type="button" data-open="core" aria-haspopup="dialog">
-      <span class="shot"><svg class="mark" aria-hidden="true" viewBox="0 0 156.3 28.6"><path fill="currentColor" fill-rule="evenodd" d="M30.7 .18A26.5 14.3 0 1 0 30.7 28.42V24.45A19.5 10.4 0 1 1 30.7 4.15ZM41.5 14.3a17.75 14.3 0 1 0 35.5 0a17.75 14.3 0 1 0-35.5 0ZM46.25 14.3a13 10.4 0 1 1 26 0a13 10.4 0 1 1-26 0ZM90.8 28.4V14.4A26 14.4 0 0 1 116.8 0V3.9A18.9 10.5 0 0 0 97.9 14.4V28.4ZM129.7 .8H156.3V4.9H129.7ZM129.7 12.1H152.6V16.1H134.9V23.4H156.3V27.5H129.7Z"/></svg></span>
-      <span class="meta"><span><b>Core</b><small>Growth from within</small></span><em>Open</em></span>
-    </button>
-    <button class="card in" type="button" data-open="traytor" aria-haspopup="dialog">
-      <span class="shot ink"><svg class="mark" aria-hidden="true" viewBox="0 0 2372 382"><path fill="#fff" d="M292 11L292 75L184 75L184 372L108 372L108 75L0 75L0 11ZM492 230L414 230L414 372L341 372L341 11L518 11Q556 12 576 20Q597 29 611 46Q623 59 629 76Q636 93 636 114Q636 140 623 164Q610 189 580 199Q605 210 616 228Q626 246 626 284L626 309Q626 333 628 342Q631 356 642 363L642 372L559 372Q555 360 554 352Q551 337 551 321L550 288Q550 253 538 242Q526 230 492 230ZM538 165Q561 154 561 124Q561 91 539 80Q527 74 502 74L414 74L414 171L500 171Q525 171 538 165ZM903 298L770 298L745 372L666 372L795 11L880 11L1008 372L926 372ZM882 235L837 93L790 235ZM1333 11L1213 236L1213 372L1137 372L1137 236L1012 11L1101 11L1176 168L1248 11ZM1632 11L1632 75L1524 75L1524 372L1448 372L1448 75L1340 75L1340 11ZM1841 382Q1763 382 1722 340Q1668 288 1668 191Q1668 92 1722 42Q1763 0 1841 0Q1918 0 1959 42Q2013 92 2013 191Q2013 288 1959 340Q1918 382 1841 382ZM1912 285Q1938 252 1938 191Q1938 130 1912 97Q1885 64 1841 64Q1796 64 1769 97Q1743 130 1743 191Q1743 252 1769 285Q1796 318 1841 318Q1885 318 1912 285ZM2222 230L2144 230L2144 372L2071 372L2071 11L2248 11Q2286 12 2306 20Q2327 29 2341 46Q2353 59 2359 76Q2366 93 2366 114Q2366 140 2353 164Q2340 189 2310 199Q2335 210 2346 228Q2356 246 2356 284L2356 309Q2356 333 2358 342Q2361 356 2372 363L2372 372L2289 372Q2285 360 2284 352Q2281 337 2281 321L2280 288Q2280 253 2268 242Q2256 230 2222 230ZM2268 165Q2291 154 2291 124Q2291 91 2269 80Q2257 74 2232 74L2144 74L2144 171L2230 171Q2255 171 2268 165Z"/></svg></span>
-      <span class="meta"><span><b>Traytor</b><small>Streetwear brand</small></span><em>Open</em></span>
-    </button>
-    <button class="card in" type="button" data-open="cc" aria-haspopup="dialog">
-      <span class="shot pic"><img src="cc-home.jpg" alt="Command Center home screen with weekly donations, recruiting and training" width="1440" height="1040"></span>
-      <span class="meta"><span><b><svg class="lock" role="img" aria-label="core" viewBox="0 0 386 120"><use href="#cclogo"/></svg></b><small>Command Center app</small></span><em>Open</em></span>
-    </button>
+<div class="folders">
+<section id="work">
+  <div class="folder in">
+    <span class="back" aria-hidden="true"></span>
+    <div class="fan">
+      <button class="card" type="button" data-open="core" data-name="Core" data-sub="Growth from within" aria-label="Core, Growth from within" aria-haspopup="dialog"><span class="face"><span class="shot"><svg class="mark" aria-hidden="true" viewBox="0 0 156.3 28.6"><path fill="currentColor" fill-rule="evenodd" d="M30.7 .18A26.5 14.3 0 1 0 30.7 28.42V24.45A19.5 10.4 0 1 1 30.7 4.15ZM41.5 14.3a17.75 14.3 0 1 0 35.5 0a17.75 14.3 0 1 0-35.5 0ZM46.25 14.3a13 10.4 0 1 1 26 0a13 10.4 0 1 1-26 0ZM90.8 28.4V14.4A26 14.4 0 0 1 116.8 0V3.9A18.9 10.5 0 0 0 97.9 14.4V28.4ZM129.7 .8H156.3V4.9H129.7ZM129.7 12.1H152.6V16.1H134.9V23.4H156.3V27.5H129.7Z"/></svg></span></span></button>
+      <button class="card" type="button" data-open="traytor" data-name="Traytor" data-sub="Streetwear brand" aria-label="Traytor, Streetwear brand" aria-haspopup="dialog"><span class="face"><span class="shot ink"><svg class="mark" aria-hidden="true" viewBox="0 0 2372 382"><path fill="#fff" d="M292 11L292 75L184 75L184 372L108 372L108 75L0 75L0 11ZM492 230L414 230L414 372L341 372L341 11L518 11Q556 12 576 20Q597 29 611 46Q623 59 629 76Q636 93 636 114Q636 140 623 164Q610 189 580 199Q605 210 616 228Q626 246 626 284L626 309Q626 333 628 342Q631 356 642 363L642 372L559 372Q555 360 554 352Q551 337 551 321L550 288Q550 253 538 242Q526 230 492 230ZM538 165Q561 154 561 124Q561 91 539 80Q527 74 502 74L414 74L414 171L500 171Q525 171 538 165ZM903 298L770 298L745 372L666 372L795 11L880 11L1008 372L926 372ZM882 235L837 93L790 235ZM1333 11L1213 236L1213 372L1137 372L1137 236L1012 11L1101 11L1176 168L1248 11ZM1632 11L1632 75L1524 75L1524 372L1448 372L1448 75L1340 75L1340 11ZM1841 382Q1763 382 1722 340Q1668 288 1668 191Q1668 92 1722 42Q1763 0 1841 0Q1918 0 1959 42Q2013 92 2013 191Q2013 288 1959 340Q1918 382 1841 382ZM1912 285Q1938 252 1938 191Q1938 130 1912 97Q1885 64 1841 64Q1796 64 1769 97Q1743 130 1743 191Q1743 252 1769 285Q1796 318 1841 318Q1885 318 1912 285ZM2222 230L2144 230L2144 372L2071 372L2071 11L2248 11Q2286 12 2306 20Q2327 29 2341 46Q2353 59 2359 76Q2366 93 2366 114Q2366 140 2353 164Q2340 189 2310 199Q2335 210 2346 228Q2356 246 2356 284L2356 309Q2356 333 2358 342Q2361 356 2372 363L2372 372L2289 372Q2285 360 2284 352Q2281 337 2281 321L2280 288Q2280 253 2268 242Q2256 230 2222 230ZM2268 165Q2291 154 2291 124Q2291 91 2269 80Q2257 74 2232 74L2144 74L2144 171L2230 171Q2255 171 2268 165Z"/></svg></span></span></button>
+      <button class="card" type="button" data-open="cc" data-name="Command Center" data-sub="Core’s app for sales teams" aria-label="Command Center, Core’s app for sales teams" aria-haspopup="dialog"><span class="face"><span class="shot pic"><img src="cc-home.jpg" alt="Command Center home screen with weekly donations, recruiting and training" width="1440" height="1040"></span></span></button>
+    </div>
+    <div class="front">
+      <svg viewBox="0 0 690 648" aria-hidden="true"><path d="M18 217Q18 187 48 187H258Q274 187 285 198L322 233Q333 243 349 243H642Q672 243 672 273H690V558A90 90 0 0 1 600 648H90A90 90 0 0 1 0 558V217Z"/></svg>
+      <div class="tab"><h2>Projects</h2><span>Two brands and an app</span></div>
+      <div class="foot"><span><b data-to="3">3</b> projects</span><strong>Open</strong></div>
+    </div>
+    <div class="cap2"><p><b>Core, Traytor, Command Center</b><small>Pick a card to open it</small></p><button class="pill" type="button"><span>Open Core</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div>
   </div>
 </section>
-
 <section id="sites">
-  <h2 class="in">Website design</h2>
-  <div class="three">
-    <button class="card in" type="button" data-open="rooms" aria-haspopup="dialog">
-      <span class="shot pic"><img src="site-rooms.jpg" alt="Alder Row Interiors home page with a dark living room" width="1080" height="780"></span>
-      <span class="meta"><span><b>Alder Row Interiors</b><small>Interior design concept</small></span><em>Open</em></span>
-    </button>
-    <button class="card in" type="button" data-open="nails" aria-haspopup="dialog">
-      <span class="shot pic"><img src="site-nails.jpg" alt="Marlowe Nail Room home page with a bottle of red polish and a painted hand" width="1080" height="780"></span>
-      <span class="meta"><span><b>Marlowe Nail Room</b><small>Nail salon concept</small></span><em>Open</em></span>
-    </button>
-    <button class="card in" type="button" data-open="lawn" aria-haspopup="dialog">
-      <span class="shot pic"><img src="site-lawn.jpg" alt="Bayline Lawn Co. home page with a striped lawn in front of a white house" width="1080" height="780"></span>
-      <span class="meta"><span><b>Bayline Lawn Co.</b><small>Lawn care concept</small></span><em>Open</em></span>
-    </button>
+  <div class="folder in">
+    <span class="back" aria-hidden="true"></span>
+    <div class="fan">
+      <button class="card" type="button" data-open="rooms" data-name="Alder Row Interiors" data-sub="Interior design concept" aria-label="Alder Row Interiors, Interior design concept" aria-haspopup="dialog"><span class="face"><span class="shot pic"><img src="site-rooms.jpg" alt="Alder Row Interiors home page with a dark living room" width="1080" height="780"></span></span></button>
+      <button class="card" type="button" data-open="nails" data-name="Marlowe Nail Room" data-sub="Nail salon concept" aria-label="Marlowe Nail Room, Nail salon concept" aria-haspopup="dialog"><span class="face"><span class="shot pic"><img src="site-nails.jpg" alt="Marlowe Nail Room home page with a bottle of red polish and a painted hand" width="1080" height="780"></span></span></button>
+      <button class="card" type="button" data-open="lawn" data-name="Bayline Lawn Co." data-sub="Lawn care concept" aria-label="Bayline Lawn Co., Lawn care concept" aria-haspopup="dialog"><span class="face"><span class="shot pic"><img src="site-lawn.jpg" alt="Bayline Lawn Co. home page with a striped lawn in front of a white house" width="1080" height="780"></span></span></button>
+    </div>
+    <div class="front">
+      <svg viewBox="0 0 690 648" aria-hidden="true"><path d="M18 217Q18 187 48 187H258Q274 187 285 198L322 233Q333 243 349 243H642Q672 243 672 273H690V558A90 90 0 0 1 600 648H90A90 90 0 0 1 0 558V217Z"/></svg>
+      <div class="tab"><h2>Website design</h2><span>Small business concepts</span></div>
+      <div class="foot"><span><b data-to="3">3</b> sites</span><strong>Open</strong></div>
+    </div>
+    <div class="cap2"><p><b>Interiors, nails and lawn care</b><small>Pick a card to open it</small></p><button class="pill" type="button"><span>Open Alder Row Interiors</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div>
   </div>
 </section>
+</div>
 
 <section id="about">
   <div class="tile bio in">
@@ -322,33 +342,49 @@ const io=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{const el=e.target,
 setTimeout(()=>root.classList.add('ready'),calm?0:1700);{const c=$('#contact'),look=()=>{root.classList.toggle('moved',scrollY>24);root.classList.toggle('away-top',scrollY>innerHeight*.45);root.classList.toggle('at-contact',c.getBoundingClientRect().top<innerHeight*.82)};let due=0;addEventListener('scroll',()=>{if(!due)due=requestAnimationFrame(()=>{due=0;look()})},{passive:true});look()}
 document.querySelectorAll('.in,.fade').forEach(el=>{io.observe(el);el.addEventListener('transitionend',e=>{if(e.target===el)el.style.transitionDelay=''})});
 const info={
- traytor:['Traytor','Founder, 2022 to 2024, relaunch planned','<span class="motto">Betray the narrative.</span></p><p>It’s okay to be <strong>different from what’s around you.</strong> Embrace who you are, then <strong>keep growing</strong> into someone better.</p><p>That’s the message behind this streetwear brand. I did everything except sew the clothes.',['Created more than 20 pieces of clothing','Designed them in Procreate, Photoshop and Illustrator','Took measurements and recreated garments','Made the social videos, now past 2.8M views on TikTok']],
- core:['Core','Founder, 2025 to present','The company behind my other work. Core helps people, brands and businesses strengthen themselves from within.',['Set the idea, name and direction','Home for the products I build, including Command Center']],
- cc:['<svg class="lock" role="img" aria-label="core" viewBox="0 0 386 120"><use href="#cclogo"/></svg>','Designer and builder','Command Center is an app that lets sales teams track how they are performing.',['Designed the interface','Built the working app','Shaped by my own time on a sales team'],'','',[['cc-reports.jpg',658,'Reports screen comparing weekly totals'],['cc-donations.jpg',578,'Donation chart for one week']],'Shown with made up people and numbers.'],
+ traytor:['Traytor','Founder, 2022 to 2024, relaunch planned','<span class="motto">Betray the narrative.</span>It’s okay to be <strong>different from what’s around you.</strong> Embrace who you are, then <strong>keep growing</strong> into someone better.</p><p class="more">That’s the message behind this streetwear brand. I did everything except sew the clothes.',['Created more than 20 pieces of clothing','Designed them in Procreate, Photoshop and Illustrator','Took measurements and recreated garments','Made the social videos, now past 2.8M views on TikTok']],
+ core:['Core','Founder, 2025 to present','The company behind my other work. Core helps <strong>people, brands and businesses</strong> strengthen themselves <strong>from within.</strong>',['Set the idea, name and direction','Home for the products I build, including Command Center']],
+ cc:['<svg class="lock" role="img" aria-label="core" viewBox="0 0 386 120"><use href="#cclogo"/></svg>','Designer and builder','Command Center is an app that lets <strong>sales teams</strong> track <strong>how they are performing.</strong>',['Designed the interface','Built the working app','Shaped by my own time on a sales team'],'','',[['cc-reports.jpg',658,'Reports screen comparing weekly totals'],['cc-donations.jpg',578,'Donation chart for one week']],'Shown with made up people and numbers.'],
  nails:['Marlowe Nail Room','Website concept','A playful site for a nail salon, where people <strong>try a color before they book.</strong>',['Ten polish shades to try on a drawn hand', 'Skin tones to match your own', 'Your favorite shade carries into the booking form'],'nail-salon/','Visit the site',[['site-nails-2.jpg',900,'Gallery of nail looks with filters']],'Made up business. Photos, prices and reviews are samples.'],
  lawn:['Bayline Lawn Co.','Website concept','A bold site for a lawn care company, built to <strong>get a quote fast.</strong>',['Drag a mower to cut the grass', 'A price range that updates as you choose', 'Before and after slider'],'lawn-care/','Visit the site',[['site-lawn-2.jpg',900,'Before and after view of a front yard']],'Made up business. Photos, prices and reviews are samples.'],
  rooms:['Alder Row Interiors','Website concept','A calm site for an interior designer, where <strong>the rooms do the talking.</strong>',['One room that moves from morning to dusk', 'Wall, wood and fabric sets to compare', 'Three design concepts with floor plans'],'interior-design/','Visit the site',[['site-rooms-2.jpg',900,'Living room in morning light']],'Made up business. Photos, prices and reviews are samples.']};
-const sheet=$('#sheet');let from,ghost,runs=[],trip=0;
-// where the card sits compared with the window: how far, how small, and how much of the window shows
-function gap(c){const f=sheet.getBoundingClientRect(),k=Math.max(c.width/f.width,c.height/f.height),K=Math.max(f.width/c.width,f.height/c.height),phone=matchMedia('(max-width: 920px)').matches,base=phone?'translate(0px,0px)':'translate(-50%,-50%)',
-    dx=c.left+c.width/2-f.left-f.width/2,dy=c.top+c.height/2-f.top-f.height/2,y=Math.max(0,(f.height-c.height/k)/2),x=Math.max(0,(f.width-c.width/k)/2),q=parseFloat(getComputedStyle(from).borderRadius)/k;
-  return{small:{transform:`translate(${dx}px,${dy}px) ${base} scale(${k})`,clipPath:`inset(${y}px ${x}px ${y}px ${x}px round ${q}px ${q}px ${q}px ${q}px)`},
-    full:{transform:`translate(0px,0px) ${base} scale(1)`,clipPath:`inset(0px 0px 0px 0px round 28px 28px ${phone?'0px 0px':'28px 28px'})`},grown:{transform:`translate(${-dx}px,${-dy}px) scale(${K})`,clipPath:`inset(${(c.height-f.height/K)/2}px ${(c.width-f.width/K)/2}px round ${28/K}px)`},
-    card:{transform:'translate(0px,0px) scale(1)',clipPath:`inset(0px 0px round ${q*k}px)`}}}
-function put0(c){Object.assign(ghost.style,{left:c.left+'px',top:c.top+'px',width:c.width+'px',height:c.height+'px'})}
-function land(){runs.forEach(a=>a.cancel());runs=[];ghost?.remove();ghost=null;sheet.classList.remove('up','moving');document.querySelectorAll('.away').forEach(n=>n.classList.remove('away'))}
-function grow(){const c=from.getBoundingClientRect();ghost=from.cloneNode(true);ghost.className='card ghost';ghost.inert=true;ghost.removeAttribute('data-open');put0(c);document.body.append(ghost);from.classList.add('away');sheet.classList.add('up','moving');
+const sheet=$('#sheet');let from,ghost,runs=[],trip=0;const folders=[...document.querySelectorAll('.folder')];
+// the card is tilted, so work from its middle, its true size and its angle. The window starts as the square at its own top
+function spot(){const e=from.querySelector('.face'),r=e.getBoundingClientRect(),z=new DOMMatrix(getComputedStyle(e).transform).a,w=e.offsetWidth*z;return{x:r.left+r.width/2,y:r.top+r.height/2,w,left:r.left+r.width/2-w/2,top:r.top+r.height/2-w/2,a:parseFloat(getComputedStyle(from).getPropertyValue('--r'))}}
+function gap(c){const f=sheet.getBoundingClientRect(),k=c.w/f.width,phone=matchMedia('(max-width: 920px)').matches,base=phone?'translate(0px,0px)':'translate(-50%,-50%)',side=Math.min(f.width,f.height),
+    r=(side-f.height)/2,t=c.a*Math.PI/180,dx=c.x-f.left-f.width/2+k*r*Math.sin(t),dy=c.y-f.top-f.height/2-k*r*Math.cos(t),q=parseFloat(getComputedStyle(from).borderRadius)/k,R=phone?32:40;
+  return{small:{transform:`translate(${dx}px,${dy}px) ${base} rotate(${c.a}deg) scale(${k})`,clipPath:`inset(0px 0px ${f.height-side}px 0px round ${q}px ${q}px ${q}px ${q}px)`},
+    full:{transform:`translate(0px,0px) ${base} rotate(0deg) scale(1)`,clipPath:`inset(0px 0px 0px 0px round ${R}px ${R}px ${phone?'0px 0px':`${R}px ${R}px`})`},
+    grown:{transform:`translate(${f.left+f.width/2-c.x}px,${f.top+side/2-c.y}px) rotate(0deg) scale(${1/k})`},card:{transform:`translate(0px,0px) rotate(${c.a}deg) scale(1)`}}}
+function put0(c){Object.assign(ghost.style,{left:c.left+'px',top:c.top+'px',width:c.w+'px',height:c.w+'px'})}
+function land(){runs.forEach(a=>a.cancel());runs=[];ghost?.remove();ghost=null;sheet.classList.remove('up','moving');document.querySelectorAll('.away').forEach(n=>n.classList.remove('away'));folders.forEach(f=>f.settle())}
+// the moving copy leaves the folder, so its sizes are pinned in pixels first
+function grow(){const c=spot(),src=from.querySelector('.face');ghost=src.cloneNode(true);ghost.classList.add('ghost');ghost.inert=true;
+  [[src,ghost],...['.shot','.mark'].map(q=>[src.querySelector(q),ghost.querySelector(q)])].forEach(([x,y])=>{if(!x)return;const v=getComputedStyle(x);y.style.cssText=`border-width:${v.borderWidth};border-radius:${v.borderRadius};translate:${v.translate};transition:none`;if(y.matches('.mark'))y.style.width=v.width});
+  put0(c);document.body.append(ghost);from.classList.add('away');sheet.classList.add('up','moving');
   const g=gap(c),o={duration:680,easing:'cubic-bezier(.16,.84,.24,1)',fill:'both'};
-  runs=[sheet.animate([g.small,g.full],o),ghost.animate([g.card,g.grown],o),ghost.animate([{opacity:1},{opacity:0}],{duration:260,delay:60,easing:'ease',fill:'both'}),ghost.querySelector('.meta').animate([{opacity:1},{opacity:0}],{duration:90,easing:'ease',fill:'both'})];const me=trip;runs[0].finished.then(()=>{if(me===trip)sheet.classList.remove('moving')}).catch(()=>{})}
-function shrink(){sheet.classList.add('moving');const now=getComputedStyle(sheet),gh=getComputedStyle(ghost),a={transform:now.transform,clipPath:now.clipPath},b={transform:gh.transform,clipPath:gh.clipPath},fade=+gh.opacity,me=++trip;
-  runs.forEach(x=>x.cancel());const c=from.getBoundingClientRect(),g=gap(c),o={duration:520,easing:'cubic-bezier(.2,.75,.2,1)',fill:'both'};put0(c);
-  runs=[sheet.animate([a,g.small],o),sheet.animate([{opacity:1},{opacity:0}],{duration:160,delay:330,fill:'both'}),ghost.animate([b,g.card],o),ghost.animate([{opacity:fade},{opacity:1}],{duration:240,delay:60,easing:'ease',fill:'both'}),ghost.querySelector('.meta').animate([{opacity:0},{opacity:1}],{duration:220,delay:220,easing:'ease',fill:'both'})];
+  runs=[sheet.animate([g.small,g.full],o),ghost.animate([g.card,g.grown],o),ghost.animate([{opacity:1},{opacity:0}],{duration:190,easing:'ease',fill:'both'})];const me=trip;runs[0].finished.then(()=>{if(me===trip)sheet.classList.remove('moving')}).catch(()=>{})}
+function shrink(){sheet.classList.add('moving');const now=getComputedStyle(sheet),gh=getComputedStyle(ghost),a={transform:now.transform,clipPath:now.clipPath},b={transform:gh.transform},fade=+gh.opacity,me=++trip;
+  runs.forEach(x=>x.cancel());const c=spot(),g=gap(c),o={duration:520,easing:'cubic-bezier(.2,.75,.2,1)',fill:'both'};put0(c);
+  runs=[sheet.animate([a,g.small],o),sheet.animate([{opacity:1},{opacity:0}],{duration:160,delay:330,fill:'both'}),ghost.animate([b,g.card],o),ghost.animate([{opacity:fade},{opacity:1}],{duration:240,delay:60,easing:'ease',fill:'both'})];
   runs[0].finished.then(()=>{if(me===trip)land()}).catch(()=>{})}
 function open(b){const [t,r,p,l,u,c,g,note]=info[b.dataset.open];trip++;land();from=b;
-  sheet.innerHTML=`<span class="label">${digits(r)}</span><h2 id="st">${t}</h2><p>${p}</p>${g?`<div class="pics">${g.map(([f,h,a])=>`<img src="${f}" alt="${a}" width="1440" height="${h}">`).join('')}<small>${note}</small></div>`:''}<ul>${l.map(x=>`<li>${digits(x)}</li>`).join('')}</ul><div class="acts">${u?`<a class="pill go" href="${u}" target="_blank" rel="noopener">${c}</a>`:''}<button class="pill" type="button" id="shut">Close</button></div>`;
+  sheet.innerHTML=`<div class="top" aria-hidden="true">${b.querySelector(".shot").outerHTML}</div><span class="label">${digits(r)}</span><h2 id="st">${t}</h2><p class="lead">${p}</p>${g?`<div class="pics">${g.map(([f,h,a])=>`<img src="${f}" alt="${a}" width="1440" height="${h}">`).join('')}<small>${note}</small></div>`:''}<ul>${l.map(x=>`<li>${digits(x)}</li>`).join('')}</ul><div class="acts">${u?`<a class="pill go" href="${u}" target="_blank" rel="noopener">${c}</a>`:''}<button class="pill" type="button" id="shut">Close</button></div>`;
   [...sheet.children].forEach((c,i)=>c.style.setProperty('--i',i));sheet.scrollTop=0;sheet.offsetWidth;if(!calm)grow();root.classList.add('open');sheet.querySelectorAll('[data-to]').forEach(n=>count(n,180));$('#page').inert=true;$('#shut').onclick=shut;sheet.focus({preventScroll:true})}
-function shut(){if(!root.classList.contains('open'))return;root.classList.remove('open');if(ghost)shrink();$('#page').inert=false;from.focus({preventScroll:true})}
+function shut(){if(!root.classList.contains('open'))return;root.classList.remove('open');if(ghost)shrink();else land();$('#page').inert=false;from.focus({preventScroll:true})}
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b));$('#scrim').onclick=shut;
+// folders: a mouse over one (or Tab) fans it, leaving closes it. On touch it fans as it scrolls up the screen
+{const mouse=matchMedia('(hover: hover) and (pointer: fine)').matches;folders.forEach(f=>{const cards=[...f.querySelectorAll('.card')],p=f.querySelector('.cap2 p'),b=p.querySelector('b'),sm=p.querySelector('small'),go=f.querySelector('.cap2 .pill'),rest=[b.textContent,sm.textContent];let want=false,cur=null;
+  const say=(x,y)=>{if(b.textContent===x)return;b.textContent=x;sm.textContent=y;if(!calm)p.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.75,.2,1)'})};
+  const pick=c=>{if(c===cur)return;cur?.classList.remove('on');cur=c;c?.classList.add('on');say(...(c?[c.dataset.name,c.dataset.sub]:rest));go.firstChild.textContent='Open '+(c||cards[0]).dataset.name};
+  // never fold while one of its cards is open or on its way back
+  f.settle=()=>{if(root.classList.contains('open')||f.querySelector('.away'))return;f.classList.toggle('fanned',want);if(!want||!mouse)pick(null)};
+  const set=v=>{want=v;f.settle()};
+  if(mouse){f.onpointerenter=()=>set(true);f.onpointerleave=()=>set(false);addEventListener('pointermove',e=>{if(want&&e.pointerType==='mouse'&&!f.contains(e.target))set(false)},{passive:true})}
+  else{new IntersectionObserver(e=>set(e.at(-1).isIntersecting),{rootMargin:'200% 0px -52%'}).observe(f);f.addEventListener('click',()=>set(true))}
+  cards.forEach(c=>{c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pick(c)});c.addEventListener('focus',()=>{if(c.matches(':focus-visible')){set(true);pick(c)}})});
+  f.addEventListener('focusout',e=>{if(!f.contains(e.relatedTarget)&&!f.matches(':hover')&&mouse&&!root.classList.contains('open'))set(false)});
+  go.onclick=()=>open(cur||cards[0])})}
 addEventListener('keydown',e=>{if(e.key==='Escape')shut();
   if(e.key==='Tab'&&root.classList.contains('open')){const f=[...sheet.querySelectorAll('a,button')],a=document.activeElement;
     if(e.shiftKey&&(a===f[0]||a===sheet)){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&a===f.at(-1)){e.preventDefault();f[0].focus()}}});
