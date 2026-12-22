@@ -59,7 +59,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }</style>
 <style>
-:root{--top:#47302A;--mid:#3D2D1E;--bot:#322C13;--card:rgba(255,236,222,.06);--line:rgba(255,236,222,.14);--ink:#F8EFE4;--ink2:#F4EEE7;--ink3:#CEBFAE;--accent:#E8C28B;--sel:#24170A;--big1:#E8C28B;--big2:rgba(232,194,139,.08);--focus:#9DBBFF;--sheet:#3D2D1E;--ease:cubic-bezier(.2,.75,.2,1)}
+:root{--top:#47302A;--mid:#3D2D1E;--bot:#322C13;--card:rgba(255,236,222,.06);--line:rgba(255,236,222,.14);--ink:#F8EFE4;--ink2:#F4EEE7;--ink3:#CEBFAE;--accent:#E8C28B;--sel:#24170A;--big1:#E8C28B;--big2:rgba(232,194,139,.08);--focus:#9DBBFF;--sheet:#3D2D1E;--ease:cubic-bezier(.2,.75,.2,1);--ease-panel:cubic-bezier(.16,.84,.24,1)}
 :root[data-theme="light"]{--top:#F8F0EA;--mid:#F0E5D4;--bot:#E6DCBA;--card:rgba(255,255,255,.62);--line:rgba(43,30,20,.14);--ink:#2B1E14;--ink2:#4A3A2B;--ink3:#6B5A48;--accent:#78521F;--sel:#FFFFFF;--focus:#2D5BD0;--sheet:#F8F0EA;--big1:#78521F;--big2:rgba(120,82,31,.08)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--bot)}
@@ -77,17 +77,19 @@ a{color:inherit;text-decoration:none}
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .pill{min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font:500 .72rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .3s var(--ease),background-color .2s var(--ease)}
-.pill:hover{transform:translateY(-2px)} .pill:active{transform:scale(.978)}
+@media(hover:hover) and (pointer:fine){.pill:hover{transform:translateY(-2px)}} .pill:active{transform:scale(.978)}
 .pill.go{background:var(--accent);border-color:var(--accent);color:var(--sel);box-shadow:0 8px 24px -8px var(--accent)}
-.hero{position:relative;min-height:620px;overflow:hidden}
+.hero{position:relative;min-height:620px;overflow:hidden;overflow:clip visible}
 .big{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:clamp(4.6rem,24vw,14.6rem);line-height:1.12;white-space:nowrap;letter-spacing:-.065em;padding-right:.1em;color:var(--ink);-webkit-mask-image:linear-gradient(#000 28%,rgb(0 0 0/.9) 40%,rgb(0 0 0/.7) 54%,rgb(0 0 0/.54) 68%,rgb(0 0 0/.42) 80%,rgb(0 0 0/.29) 88%,rgb(0 0 0/.13) 94%,transparent 100%);mask-image:linear-gradient(#000 28%,rgb(0 0 0/.9) 40%,rgb(0 0 0/.7) 54%,rgb(0 0 0/.54) 68%,rgb(0 0 0/.42) 80%,rgb(0 0 0/.29) 88%,rgb(0 0 0/.13) 94%,transparent 100%)}
 .big span{display:inline-block}
-.me{transition:opacity .9s var(--ease)}.js .me:not(.show){opacity:0}
+.me{transition:opacity .3s var(--ease),translate .9s var(--ease),scale .9s var(--ease),transform .48s var(--ease)}
+.js .me:not(.show){opacity:0;translate:0 130px;scale:.94}.js .me.past:not(.show){translate:0 -40px}
+.halo{transition:opacity .9s var(--ease),scale .9s var(--ease-panel),transform .48s var(--ease)}.js .halo:not(.show){opacity:0;scale:.8}
 .halo{position:absolute;left:50%;top:20px;width:600px;height:600px;margin-left:-280px;border-radius:50%;background:radial-gradient(closest-side,rgba(232,194,139,.26),transparent)}
 .me{height:auto;position:absolute;left:54%;bottom:0;transform:translateX(-50%);width:680px;filter:sepia(.08) contrast(1.04);}
 .intro{position:absolute;left:0;bottom:24px;max-width:228px}
-.intro .hi{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
-.intro h1{font-size:4.3rem;line-height:.92;margin-top:4px}
+.intro .hi{display:block;font-size:1.25rem;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.intro h1{text-transform:none;font-size:4.3rem;line-height:.92;margin-top:4px}
 .intro .label{margin:12px 0;display:block;font-size:.85rem}
 .intro p{font-size:.85rem}
 .stats{position:absolute;right:0;bottom:40px;width:150px}
@@ -99,7 +101,7 @@ h2{letter-spacing:-.04em;font:700 1.7rem/1.1 "Instrument Sans","Helvetica Neue",
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:var(--card);border:0;border-radius:28px;padding:0;overflow:hidden;box-shadow:inset 0 1px 0 var(--line)}
 button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
-button.card.show:hover{transform:translateY(-4px)}button.card.show:active{transform:scale(.978)}
+@media(hover:hover) and (pointer:fine){button.card.show:hover{transform:translateY(-4px)}}button.card.show:active{transform:scale(.978)}
 .meta em{margin-left:auto;font-style:normal;font-size:.75rem;font-weight:600;color:var(--accent)}
 .shot{height:210px;display:grid;place-items:center;text-align:center;background:linear-gradient(140deg,#5A3D2E,#24190F);color:#F8EFE4;padding:12px}
 .shot .disp{display:block;color:#F8EFE4;font-size:2.9rem;line-height:1.1}
@@ -115,9 +117,8 @@ button.card.show:hover{transform:translateY(-4px)}button.card.show:active{transf
 .chips span{background:var(--card);border-radius:999px;padding:5px 11px;font-size:.74rem;color:var(--ink)}
 .work{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center}#contact{padding-bottom:48px}.rows>:last-child{border:0}
 .work h2{font-size:3rem;line-height:.95;letter-spacing:-.055em}
-.rows a,.rows div{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);overflow-wrap:anywhere;transition:transform .3s var(--ease)}
-.rows a:hover{transform:translateX(6px)}
-.js .intro.in:not(.show){opacity:1}
+.rows a,.rows div{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);overflow-wrap:anywhere;transition:transform .3s var(--ease),opacity .48s var(--ease),translate .48s var(--ease)}
+@media(hover:hover) and (pointer:fine){.rows a:hover{transform:translateX(6px)}}
 .scrim{position:fixed;inset:0;z-index:20;background:rgba(20,12,6,.6);opacity:0;visibility:hidden;transition:opacity .48s var(--ease),visibility 0s .62s}
 .sheet{position:fixed;z-index:21;left:50%;top:50%;width:min(560px,calc(100% - 32px));max-height:86vh;overflow:auto;background:var(--sheet);border:1px solid var(--line);border-radius:28px;padding:28px;transform:translate(-50%,-44%) scale(.97);opacity:0;visibility:hidden;transition:transform .62s var(--ease),opacity .36s var(--ease),visibility 0s .62s}
 .open .scrim,.open .sheet{opacity:1;visibility:visible;transition-delay:0s}.open .sheet{transform:translate(-50%,-50%)}
@@ -125,6 +126,18 @@ button.card.show:hover{transform:translateY(-4px)}button.card.show:active{transf
 @media(max-width:920px){.sheet{left:0;top:auto;bottom:0;width:100%;border-radius:28px 28px 0 0;transform:translateY(100%)}.open .sheet{transform:none}}
 .in{transition:opacity .48s var(--ease),transform .48s var(--ease)}
 .js .in:not(.show){opacity:0;transform:translateY(18px)}
+.js .big .in:not(.show){transform:translateY(34px)}.js .card.in:not(.show),.js .tile.in:not(.show){transform:translateY(40px)}
+.js .in.past:not(.show){transform:translateY(-18px)}
+/* pieces inside a tile follow it in, one after another, and leave together */
+.chips span{transition:opacity .36s var(--ease),translate .48s var(--ease)}
+.bars i{transform-origin:bottom;transition:transform .48s var(--ease)}
+.js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*{opacity:0;translate:0 14px}
+.js .card:not(.show) .bars i{transform:scaleY(.06)}
+.tile.show .chips span{transition-delay:calc(160ms + var(--i,0)*35ms)}
+.tile.show .rows>*{transition-delay:0s,calc(160ms + var(--i,0)*90ms),calc(160ms + var(--i,0)*90ms)}
+.card.show .bars i{transition-delay:calc(260ms + var(--i,0)*80ms)}
+.sheet>*{opacity:0;translate:0 14px;transition:opacity .36s var(--ease),translate .48s var(--ease)}
+.open .sheet>*{opacity:1;translate:0 0;transition-delay:calc(120ms + var(--i,0)*70ms)}
 @media(max-width:920px){
  .page{padding:0 16px}
  .tabs{gap:6px}.tabs .pill{padding:8px 12px}
@@ -132,13 +145,14 @@ button.card.show:hover{transform:translateY(-4px)}button.card.show:active{transf
  .big{font-size:23.5vw}
  .me,.intro,.stats{position:static;transform:none}
  .halo{width:100%;margin-left:-50%;height:460px}
+ .me{transition:opacity .3s var(--ease),translate .9s var(--ease),scale .9s var(--ease)}
  .me{display:block;width:min(124%,640px);max-width:none;margin-inline:max(-12%,calc((100% - 640px)/2));margin-top:7vw;position:relative;left:0}
  .intro{max-width:none;bottom:0;margin-top:4px;position:relative}
  .stats{width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
  .three,.edu,.work{grid-template-columns:1fr}.edu{gap:18px}.tile{border-radius:20px;padding:22px}
  .card{border-radius:20px}
 }
-@media(prefers-reduced-motion:reduce){.js .me:not(.show){opacity:1}html{scroll-behavior:auto}*{transition-duration:.01ms!important}.js .in:not(.show){transform:none;opacity:1}.sheet,.scrim{transform:none!important}a.card:hover,button.card:hover,.pill:hover,.rows a:hover{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.js .me:not(.show),.js .halo:not(.show){opacity:1;translate:none;scale:none}.js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*,.sheet>*{opacity:1;translate:none}.js .card:not(.show) .bars i{transform:none}html{scroll-behavior:auto}*{transition-duration:.01ms!important;transition-delay:0s!important}.js .in.in.in:not(.show){transform:none;opacity:1}.sheet,.scrim{transform:none!important}a.card:hover,button.card:hover,.pill:hover,.rows a:hover{transform:none!important}}
 </style>
 </head>
 <body>
@@ -155,19 +169,19 @@ button.card.show:hover{transform:translateY(-4px)}button.card.show:active{transf
 
 <main>
 <header class="hero">
-  <div class="halo" aria-hidden="true"></div>
-  <div class="big disp" aria-hidden="true"><span class="in">p</span><span class="in">o</span><span class="in">r</span><span class="in">t</span><span class="in">f</span><span class="in">o</span><span class="in">l</span><span class="in">i</span><span class="in">o</span></div>
-  <img class="me fade" src="cutout-color.png" alt="Kerry Raiford in a tan suit and dark tie" width="900" height="640">
-  <div class="intro in">
-    <span class="hi">Hello, I’m</span>
-    <h1 class="disp">Kerry<br>Raiford</h1>
-    <span class="label">Founder and Multimedia Creative</span>
-    <p>I make video, design and print that make a stranger stop, listen and care. Based in Mobile, Alabama.</p>
+  <div class="halo fade" data-d="0" aria-hidden="true"></div>
+  <div class="big disp" aria-hidden="true"><span class="in" data-d="105">p</span><span class="in" data-d="150">o</span><span class="in" data-d="195">r</span><span class="in" data-d="240">t</span><span class="in" data-d="285">f</span><span class="in" data-d="330">o</span><span class="in" data-d="375">l</span><span class="in" data-d="420">i</span><span class="in" data-d="465">o</span></div>
+  <img class="me fade" data-d="440" src="cutout-color.png" alt="Kerry Raiford in a tan suit and dark tie" width="900" height="640">
+  <div class="intro">
+    <span class="hi in" data-d="760">Hello, I’m</span>
+    <h1 class="disp in" data-d="840">Kerry<br>Raiford</h1>
+    <span class="label in" data-d="930">Founder and Multimedia Creative</span>
+    <p class="in" data-d="1000">I make video, design and print that make a stranger stop, listen and care. Based in Mobile, Alabama.</p>
   </div>
   <div class="stats">
-    <div class="stat in"><b data-to="780" data-end="K+">780K+</b><span>TikTok views</span></div>
-    <div class="stat in"><b data-to="10" data-end="K+">10K+</b><span>Followers combined</span></div>
-    <div class="stat in"><b data-to="796" data-pre="$" data-end="K">$796K</b><span>Pledged donations</span></div>
+    <div class="stat in" data-d="1060"><b data-to="780" data-end="K+">780K+</b><span>TikTok views</span></div>
+    <div class="stat in" data-d="1150"><b data-to="10" data-end="K+">10K+</b><span>Followers combined</span></div>
+    <div class="stat in" data-d="1240"><b data-to="796" data-pre="$" data-end="K">$796K</b><span>Pledged donations</span></div>
   </div>
 </header>
 
@@ -197,9 +211,9 @@ button.card.show:hover{transform:translateY(-4px)}button.card.show:active{transf
 </section>
 
 <section id="contact">
-<div class="work tile">
-  <div class="in"><h2>Let’s work<br>together</h2><p>Open for freelance projects and collaborations.</p></div>
-  <div class="rows in">
+<div class="work tile in">
+  <div><h2>Let’s work<br>together</h2><p>Open for freelance projects and collaborations.</p></div>
+  <div class="rows">
     <a href="mailto:raifordkerry@gmail.com"><span class="label">Email</span><span>raifordkerry@gmail.com</span></a>
     <a href="https://www.linkedin.com/in/kerry-raiford-0454023a7/"><span class="label">LinkedIn</span><span>Kerry Raiford</span></a>
     <div><span class="label">Based in</span><span>Mobile, Alabama</span></div>
@@ -212,10 +226,14 @@ button.card.show:hover{transform:translateY(-4px)}button.card.show:active{transf
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" tabindex="-1"></div>
 <script>
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement,$=q=>document.querySelector(q);
-const io=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{const el=e.target,on=e.isIntersecting;el.style.transitionDelay=on&&!calm?(i++%9)*60+'ms':'0ms';el.classList.toggle('show',on);
-  const n=el.querySelector('[data-to]');if(!n||!on||calm)return;const to=+n.dataset.to,t0=performance.now();
-  (function f(t){const k=Math.max(0,Math.min(1,(t-t0)/900));n.textContent=(n.dataset.pre||'')+Math.round(to*(1-(1-k)**3))+n.dataset.end;if(k<1)requestAnimationFrame(f)})(t0)})});
-document.querySelectorAll('.in,.fade').forEach(el=>{io.observe(el);el.addEventListener('transitionend',()=>el.style.transitionDelay='0ms')});
+// opening plays on a set clock, everything after it cascades as it scrolls in and leaves the way it is heading
+document.querySelectorAll('.chips,.rows,.bars').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+let opening=true;
+const io=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{const el=e.target,on=e.isIntersecting,d=!on||calm?0:opening&&el.dataset.d?+el.dataset.d:(i++%9)*80;
+  el.style.transitionDelay=d+'ms';if(!on)el.classList.toggle('past',e.boundingClientRect.top<innerHeight/2);el.classList.toggle('show',on);
+  const n=el.querySelector('[data-to]');if(!n)return;cancelAnimationFrame(n.raf);if(!on||calm)return;const to=+n.dataset.to,t0=performance.now()+d;
+  (function f(t){const k=Math.max(0,Math.min(1,(t-t0)/900));n.textContent=(n.dataset.pre||'')+Math.round(to*(1-(1-k)**3))+n.dataset.end;if(k<1)n.raf=requestAnimationFrame(f)})(performance.now())});opening=false},{rootMargin:'-4% 0px -8%'});
+document.querySelectorAll('.in,.fade').forEach(el=>{io.observe(el);el.addEventListener('transitionend',e=>{if(e.target===el)el.style.transitionDelay=''})});
 try{root.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}
 $('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
 const info={
@@ -225,15 +243,15 @@ const info={
 const sheet=$('#sheet');let from;
 function open(b){const [t,r,p,l,u,c]=info[b.dataset.open];from=b;
   sheet.innerHTML=`<span class="label">${r}</span><h2 id="st">${t}</h2><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="acts">${u?`<a class="pill" href="${u}">${c}</a>`:''}<button class="pill" type="button" id="shut">Close</button></div>`;
-  root.classList.add('open');$('#page').inert=true;$('#shut').onclick=shut;sheet.focus({preventScroll:true})}
+  [...sheet.children].forEach((c,i)=>c.style.setProperty('--i',i));sheet.offsetWidth;root.classList.add('open');$('#page').inert=true;$('#shut').onclick=shut;sheet.focus({preventScroll:true})}
 function shut(){if(!root.classList.contains('open'))return;root.classList.remove('open');$('#page').inert=false;from.focus({preventScroll:true})}
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b));$('#scrim').onclick=shut;
 addEventListener('keydown',e=>{if(e.key==='Escape')shut();
   if(e.key==='Tab'&&root.classList.contains('open')){const f=[...sheet.querySelectorAll('a,button')],a=document.activeElement;
     if(e.shiftKey&&(a===f[0]||a===sheet)){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&a===f.at(-1)){e.preventDefault();f[0].focus()}}});
 // slow depth in the opening, mouse only
-if(!calm&&matchMedia('(hover: hover) and (min-width: 921px)').matches){const h=$('.hero'),big=$('.big'),halo=$('.halo');big.style.transition=halo.style.transition='transform .48s cubic-bezier(.2,.75,.2,1)';
-  h.onpointermove=e=>{const x=e.clientX/innerWidth-.5;big.style.transform=`translateX(${x*-18}px)`;halo.style.transform=`translateX(${x*50}px)`};h.onpointerleave=()=>big.style.transform=halo.style.transform=''}
+if(!calm&&matchMedia('(hover: hover) and (min-width: 921px)').matches){const h=$('.hero'),big=$('.big'),halo=$('.halo'),me=$('.me');big.style.transition='transform .48s cubic-bezier(.2,.75,.2,1)';
+  h.onpointermove=e=>{const x=e.clientX/innerWidth-.5;big.style.transform=`translateX(${x*-18}px)`;halo.style.transform=`translateX(${x*50}px)`;me.style.transform=`translateX(calc(-50% + ${x*14}px))`};h.onpointerleave=()=>big.style.transform=halo.style.transform=me.style.transform=''}
 </script>
 </body>
 </html>
