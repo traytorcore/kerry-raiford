@@ -133,10 +133,14 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 .rows a,.rows div{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);overflow-wrap:anywhere;transition:transform .3s var(--ease),opacity .48s var(--ease),translate .48s var(--ease)}
 @media(hover:hover) and (pointer:fine){.rows a:hover{transform:translateX(6px)}}
 .scrim{position:fixed;inset:0;z-index:20;background:rgba(20,12,6,.6);opacity:0;visibility:hidden;transition:opacity .48s var(--ease),visibility 0s .62s}
-.sheet{position:fixed;z-index:21;left:50%;top:50%;width:min(560px,calc(100% - 32px));max-height:86vh;overflow:auto;background:var(--sheet);border:1px solid var(--line);border-radius:28px;padding:28px;transform:translate(-50%,-44%) scale(.97);opacity:0;visibility:hidden;transition:transform .62s var(--ease),opacity .36s var(--ease),visibility 0s .62s}
-.open .scrim,.open .sheet{opacity:1;visibility:visible;transition-delay:0s}.open .sheet{transform:translate(-50%,-50%)}
+.sheet{position:fixed;z-index:21;left:50%;top:50%;width:min(560px,calc(100% - 32px));max-height:86vh;overflow:auto;background:var(--sheet);border:1px solid var(--line);border-radius:28px;padding:28px;transform:translate(-50%,-50%);opacity:0;visibility:hidden}
+.open .scrim,.open .sheet,.sheet.up{opacity:1;visibility:visible;transition-delay:0s}
+/* the card itself grows into the window: .ghost is its moving copy, .away its empty place, the other two step back */
+.sheet{scrollbar-width:thin;scrollbar-color:rgba(232,194,139,.45) transparent}.sheet.moving{scrollbar-color:transparent transparent}
+.ghost{position:fixed;z-index:22;margin:0;pointer-events:none;transition:none!important}.card.away{opacity:0!important;transform:none!important;transition:none!important}
+.open .three .card.show:not(.away){transform:scale(.95)}
 .sheet h2{font-size:2.6rem;letter-spacing:-.055em;margin:4px 0 10px}.sheet ul{margin:14px 0 22px 18px}.sheet li{margin-bottom:6px}.sheet p+p{margin-top:10px}.motto{display:block;color:var(--accent);font-size:1.45rem;font-weight:700;line-height:1.15;letter-spacing:-.035em}.sheet:focus{outline:none}.sheet .acts{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:920px){.sheet{left:0;top:auto;bottom:0;width:100%;border-radius:28px 28px 0 0;transform:translateY(100%)}.open .sheet{transform:none}}
+@media(max-width:920px){.sheet{left:0;top:auto;bottom:0;width:100%;border-radius:28px 28px 0 0;transform:none}}
 .in{transition:opacity .48s var(--ease),transform .48s var(--ease)}
 .js .in:not(.show){opacity:0;transform:translateY(18px)}
 /* one number in focus: it grows and glows, the others step back, its note slides out and types */
@@ -159,8 +163,8 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 .js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*,.js .tile:not(.show) .story p{opacity:0;translate:0 14px}
 .tile.show .chips span{transition-delay:calc(160ms + var(--i,0)*35ms)}
 .tile.show .rows>*{transition-delay:0s,calc(160ms + var(--i,0)*90ms),calc(160ms + var(--i,0)*90ms)}
-.sheet>*{opacity:0;translate:0 14px;transition:opacity .36s var(--ease),translate .48s var(--ease)}
-.open .sheet>*{opacity:1;translate:0 0;transition-delay:calc(120ms + var(--i,0)*70ms)}
+.sheet>*{opacity:0;translate:0 14px;transition:opacity .2s var(--ease),translate .3s var(--ease)}.open .sheet>*{transition-duration:.36s,.48s}
+.open .sheet>*{opacity:1;translate:0 0;transition-delay:calc(240ms + var(--i,0)*60ms)}
 @media(max-width:920px){
  .page{padding:0 16px}
  .tabs{gap:6px}.tabs .pill{padding:8px 12px}
@@ -177,7 +181,7 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
  .three,.pair,.story,.work{grid-template-columns:1fr}.story{gap:14px}.tile,.bio{border-radius:20px;padding:22px}
  .card{border-radius:20px}
 }
-@media(prefers-reduced-motion:reduce){.js .me:not(.show),.js .halo:not(.show){opacity:1;translate:none;scale:none}.js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*,.js .tile:not(.show) .story p,.sheet>*{opacity:1;translate:none}.js .card:not(.show) .pic img{translate:none}html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .in.in.in:not(.show){transform:none;opacity:1}.sheet,.scrim{transform:none!important}.stat b,.stat .cap{transform:none!important}.hero.lean .me.show{translate:0 0}a.card:hover,button.card:hover,.pill:hover,.rows a:hover{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.js .me:not(.show),.js .halo:not(.show){opacity:1;translate:none;scale:none}.js .tile:not(.show) .chips span,.js .tile:not(.show) .rows>*,.js .tile:not(.show) .story p,.sheet>*{opacity:1;translate:none}.js .card:not(.show) .pic img{translate:none}html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .in.in.in:not(.show){transform:none;opacity:1}.stat b,.stat .cap{transform:none!important}.hero.lean .me.show{translate:0 0}a.card:hover,button.card:hover,.pill:hover,.rows a:hover{transform:none!important}}
 </style>
 </head>
 <body>
@@ -241,7 +245,7 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
   </div>
   <div class="tile in">
     <h2>Skills</h2>
-    <div class="chips"><span>Short form video</span><span>DaVinci Resolve</span><span>Captions</span><span>Graphic design</span><span>Procreate</span><span>Print</span><span>Brand identity</span><span>Social media</span><span>Apparel design</span><span>Sales</span><span>Leadership</span></div>
+    <div class="chips"><span>Short form video</span><span>DaVinci Resolve</span><span>Captions</span><span>Graphic design</span><span>Procreate</span><span>Photoshop</span><span>Illustrator</span><span>Print</span><span>Brand identity</span><span>Social media</span><span>Apparel design</span><span>Sales</span><span>Leadership</span></div>
   </div>
   </div>
 </section>
@@ -277,14 +281,29 @@ const io=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{const el=e.target,
   el.querySelectorAll('[data-to]').forEach(n=>on?count(n,d):cancelAnimationFrame(n.raf))});opening=false},{rootMargin:'-4% 0px -8%'});
 document.querySelectorAll('.in,.fade').forEach(el=>{io.observe(el);el.addEventListener('transitionend',e=>{if(e.target===el)el.style.transitionDelay=''})});
 const info={
- traytor:['Traytor','Founder, 2022 to 2024, relaunch planned','<span class="motto">Betray the narrative.</span></p><p>It’s okay to be <strong>different from what’s around you.</strong> Embrace who you are, then <strong>keep growing</strong> into someone better.</p><p>That’s the message behind this streetwear brand. I did everything except sew the clothes.',['Designed pieces in Procreate and created the graphics','Took measurements and recreated garments','Made the social videos, now past 2.8M views on TikTok'],'https://www.tiktok.com/@traytor_','See the TikTok'],
+ traytor:['Traytor','Founder, 2022 to 2024, relaunch planned','<span class="motto">Betray the narrative.</span></p><p>It’s okay to be <strong>different from what’s around you.</strong> Embrace who you are, then <strong>keep growing</strong> into someone better.</p><p>That’s the message behind this streetwear brand. I did everything except sew the clothes.',['Created more than 20 pieces of clothing','Designed them in Procreate, Photoshop and Illustrator','Took measurements and recreated garments','Made the social videos, now past 2.8M views on TikTok'],'https://www.tiktok.com/@traytor_','See the TikTok'],
  core:['Core','Founder, 2025 to present','The company behind my other work. Core helps people, brands and businesses strengthen themselves from within.',['Set the idea, name and direction','Home for the products I build, including Command Center']],
  cc:['Command Center','Designer and builder','An app that lets sales teams track how they are performing.',['Designed the interface','Built the working app','Shaped by my own time on a sales team'],'','',[['cc-reports.jpg',658,'Reports screen comparing weekly totals'],['cc-donations.jpg',578,'Donation chart for one week']]]};
-const sheet=$('#sheet');let from;
-function open(b){const [t,r,p,l,u,c,g]=info[b.dataset.open];from=b;
+const sheet=$('#sheet');let from,ghost,runs=[],trip=0;
+// where the card sits compared with the window: how far, how small, and how much of the window shows
+function gap(c){const f=sheet.getBoundingClientRect(),k=Math.max(c.width/f.width,c.height/f.height),K=Math.max(f.width/c.width,f.height/c.height),phone=matchMedia('(max-width: 920px)').matches,base=phone?'translate(0px,0px)':'translate(-50%,-50%)',
+    dx=c.left+c.width/2-f.left-f.width/2,dy=c.top+c.height/2-f.top-f.height/2,y=Math.max(0,(f.height-c.height/k)/2),x=Math.max(0,(f.width-c.width/k)/2),q=parseFloat(getComputedStyle(from).borderRadius)/k;
+  return{small:{transform:`translate(${dx}px,${dy}px) ${base} scale(${k})`,clipPath:`inset(${y}px ${x}px ${y}px ${x}px round ${q}px ${q}px ${q}px ${q}px)`},
+    full:{transform:`translate(0px,0px) ${base} scale(1)`,clipPath:`inset(0px 0px 0px 0px round 28px 28px ${phone?'0px 0px':'28px 28px'})`},grown:{transform:`translate(${-dx}px,${-dy}px) scale(${K})`,clipPath:`inset(${(c.height-f.height/K)/2}px ${(c.width-f.width/K)/2}px round ${28/K}px)`},
+    card:{transform:'translate(0px,0px) scale(1)',clipPath:`inset(0px 0px round ${q*k}px)`}}}
+function put0(c){Object.assign(ghost.style,{left:c.left+'px',top:c.top+'px',width:c.width+'px',height:c.height+'px'})}
+function land(){runs.forEach(a=>a.cancel());runs=[];ghost?.remove();ghost=null;sheet.classList.remove('up','moving');document.querySelectorAll('.away').forEach(n=>n.classList.remove('away'))}
+function grow(){const c=from.getBoundingClientRect();ghost=from.cloneNode(true);ghost.className='card ghost';ghost.inert=true;ghost.removeAttribute('data-open');put0(c);document.body.append(ghost);from.classList.add('away');sheet.classList.add('up','moving');
+  const g=gap(c),o={duration:680,easing:'cubic-bezier(.16,.84,.24,1)',fill:'both'};
+  runs=[sheet.animate([g.small,g.full],o),ghost.animate([g.card,g.grown],o),ghost.animate([{opacity:1},{opacity:0}],{duration:260,delay:60,easing:'ease',fill:'both'}),ghost.querySelector('.meta').animate([{opacity:1},{opacity:0}],{duration:90,easing:'ease',fill:'both'})];const me=trip;runs[0].finished.then(()=>{if(me===trip)sheet.classList.remove('moving')}).catch(()=>{})}
+function shrink(){sheet.classList.add('moving');const now=getComputedStyle(sheet),gh=getComputedStyle(ghost),a={transform:now.transform,clipPath:now.clipPath},b={transform:gh.transform,clipPath:gh.clipPath},fade=+gh.opacity,me=++trip;
+  runs.forEach(x=>x.cancel());const c=from.getBoundingClientRect(),g=gap(c),o={duration:520,easing:'cubic-bezier(.2,.75,.2,1)',fill:'both'};put0(c);
+  runs=[sheet.animate([a,g.small],o),sheet.animate([{opacity:1},{opacity:0}],{duration:160,delay:330,fill:'both'}),ghost.animate([b,g.card],o),ghost.animate([{opacity:fade},{opacity:1}],{duration:240,delay:60,easing:'ease',fill:'both'}),ghost.querySelector('.meta').animate([{opacity:0},{opacity:1}],{duration:220,delay:220,easing:'ease',fill:'both'})];
+  runs[0].finished.then(()=>{if(me===trip)land()}).catch(()=>{})}
+function open(b){const [t,r,p,l,u,c,g]=info[b.dataset.open];trip++;land();from=b;
   sheet.innerHTML=`<span class="label">${digits(r)}</span><h2 id="st">${t}</h2><p>${p}</p>${g?`<div class="pics">${g.map(([f,h,a])=>`<img src="${f}" alt="${a}" width="1440" height="${h}">`).join('')}<small>Shown with made up people and numbers.</small></div>`:''}<ul>${l.map(x=>`<li>${digits(x)}</li>`).join('')}</ul><div class="acts">${u?`<a class="pill" href="${u}">${c}</a>`:''}<button class="pill" type="button" id="shut">Close</button></div>`;
-  [...sheet.children].forEach((c,i)=>c.style.setProperty('--i',i));sheet.offsetWidth;root.classList.add('open');sheet.querySelectorAll('[data-to]').forEach(n=>count(n,180));$('#page').inert=true;$('#shut').onclick=shut;sheet.focus({preventScroll:true})}
-function shut(){if(!root.classList.contains('open'))return;root.classList.remove('open');$('#page').inert=false;from.focus({preventScroll:true})}
+  [...sheet.children].forEach((c,i)=>c.style.setProperty('--i',i));sheet.scrollTop=0;sheet.offsetWidth;if(!calm)grow();root.classList.add('open');sheet.querySelectorAll('[data-to]').forEach(n=>count(n,180));$('#page').inert=true;$('#shut').onclick=shut;sheet.focus({preventScroll:true})}
+function shut(){if(!root.classList.contains('open'))return;root.classList.remove('open');if(ghost)shrink();$('#page').inert=false;from.focus({preventScroll:true})}
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b));$('#scrim').onclick=shut;
 addEventListener('keydown',e=>{if(e.key==='Escape')shut();
   if(e.key==='Tab'&&root.classList.contains('open')){const f=[...sheet.querySelectorAll('a,button')],a=document.activeElement;
