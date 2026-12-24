@@ -12,9 +12,10 @@ const config = {
   headline: "Pick your polish.",
   intro: "Manicures, pedicures and tiny works of art in Mobile.",
   nav: {
+    looks: "Looks",
+    spin: "Spin",
     wall: "Polish wall",
     services: "Menu",
-    looks: "Looks",
     reviews: "Reviews",
     visit: "Visit",
   },
@@ -55,13 +56,15 @@ const config = {
   photos: [
     "Glossy cherry red almonds",
     "White French tips",
-    "Daisies on cobalt blue",
+    "Cherry French tips with silver swirls and crystals",
     "Gold chrome nails",
-    "Tiny hearts on pink",
+    "Blush almond nails with pink crystal starbursts",
     "Lilac French tips",
+    "Black French tips with silver chrome flames",
+    "Burgundy aura nails framed in silver and crystals",
     "Cherry lacquer dripping from a brush into its bottle",
-  ].map((alt, i) => ["assets/" + i + ".jpg", alt]),
-  styles: ["Solid", "French", "Art", "Solid", "Art", "French"],
+  ].map((alt, i) => ["assets/" + [0,1,"art-0",3,"art-1",5,"art-2","art-3",6][i] + ".jpg", alt]),
+  styles: ["Solid", "French", "Art", "Solid", "Art", "French", "Art", "Art"],
   // Owner must confirm these details before publication
   care: [
     "We clean and disinfect reusable tools between visits. Files and buffers are single use.",

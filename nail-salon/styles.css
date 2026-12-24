@@ -646,7 +646,7 @@ h1 {
   color: var(--ink);
   line-height: 1;
 }
-#wall h1 {
+#wall h2 {
   font-size: min(8.45vw, 155px);
   max-width: 5em;
   color: var(--ink);
@@ -675,7 +675,7 @@ h1 {
     left: -13%;
     font-size: 13vw;
   }
-  #wall h1 {
+  #wall h2 {
     font-size: 11.4vw;
   }
   .rack {
@@ -712,12 +712,12 @@ nav {
 #wall {
   overflow: clip;
 }
-#wall h1 {
+#wall h2 {
   font-size: min(7.65vw, 140px);
   max-width: none;
 }
 @media (max-width: 720px) {
-  #wall h1 {
+  #wall h2 {
     font-size: 8.6vw;
   }
   #wall p {
@@ -729,3 +729,63 @@ nav {
 }
 #request .cta{border-color:white}
 @media(min-width:721px){.mosaic:not(:has([hidden])) button:last-child{grid-column:span 4;aspect-ratio:4.1}}
+
+:root{--bg:#fff7ef;--ink:#171416;--deep:#121113;--action:#aa092d;--r:5px}
+:root{--bg:white;--ink:#111;--action:#141414;--r:12px}
+header{border:none;padding:12px 3vw}
+.brand{font:600 clamp(17px,1.6vw,30px)/1 B;letter-spacing:-.06em;max-width:none}
+.brand:before{display:none}
+header .cta{border-radius:99px;font:500 14px B}
+nav{font-size:14px}
+@media(min-width:1000px){nav a+a:before{content:"+";margin-right:2vw;color:#aaa}}
+.campaign{margin:0 1.4vw;padding:0;overflow:hidden;border-radius:2vw;background:linear-gradient(#f3f3f4,#cfd0d5 43%)}
+.opening{display:flex;align-items:center;justify-content:space-between;padding:3vw 6vw 1vw 4vw}
+.opening h1{font:500 9.6vw/.87 Arial,sans-serif;letter-spacing:-.073em;margin:0;max-width:none}
+.opening>div{width:25vw;font:clamp(15px,1.24vw,24px)/1.35 B;letter-spacing:-.025em}
+.opening small{font-size:.8em}
+.opening p{margin:1em 0 .35em}
+.opening a{font-weight:600;border-bottom:1px solid}
+.campaign img{display:block;width:100%;height:33vw;object-fit:cover;object-position:top;mask-image:linear-gradient(transparent,black 13%);animation:pullback 1.4s var(--ease)}
+@keyframes pullback{from{transform:scale(1.12);opacity:.4}}
+h2,h3,#wall h2{font-family:B,sans-serif;letter-spacing:-.065em}
+#looks{background:white;color:#111}
+#looks i{font-style:normal;color:#707070}
+#looks{padding-inline:5vw}
+#looks .mosaic{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-color:#ffafbb transparent}
+#looks .mosaic button{flex:0 0 min(68vw,340px);aspect-ratio:4/5;scroll-snap-align:start;border-radius:3px}
+.mosaic img{width:100%;object-fit:cover}
+#filters{flex-wrap:wrap;gap:8px}
+#filters [aria-pressed=true]{background:#111;color:white}
+#spin{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:4vw}
+#spin i{color:var(--action)}
+.machine{text-align:center}
+.reels{display:flex;overflow:hidden;border:8px ridge #d53051;border-radius:26px;background:#c11539;gap:3px;box-shadow:0 15px 25px #68002020}
+.reels div{flex:1;aspect-ratio:1/1.85;background:linear-gradient(#aaa,white 27% 73%,#aaa);display:grid;place-items:center}
+.reels div:after{content:"";width:57%;height:68%;border-radius:50% 50% 32% 32% / 68% 68% 23% 23%;background:radial-gradient(ellipse 9% 30% at 28% 39%,white,transparent),var(--color);box-shadow:inset -5px -3px 9px #0004,2px 5px 5px #0003}
+#result{display:block;margin:23px auto 12px}
+#keep{margin-left:16px;text-decoration:underline}
+@media(max-width:760px){
+.campaign{margin:0 3vw;border-radius:18px;background:linear-gradient(#f4f4f5,#cfd0d5 70%)}
+.opening{display:block;padding:9vw 6vw 4vw}
+.opening h1{font-size:18vw}
+.opening>div{width:100%;margin-top:7vw;font-size:16px}
+.opening p{margin:.6em 0 0}
+.campaign img{height:auto;mask-image:linear-gradient(transparent,black 9%)}
+.brand{max-width:110px}
+#spin{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.campaign img{animation:none}}
+.campaign{background:linear-gradient(#f6f6f7,#d4d3d8 45%)}
+.opening{position:relative;z-index:1}
+.campaign img{height:35vw;mask-image:linear-gradient(transparent,#000 6%);animation-name:studio}
+:is(.cherry,.signature,.night,.garden,.coast) img{height:41vw;margin-top:-6vw;mask-image:linear-gradient(transparent,#000 25%)}
+.flame img{mask-image:linear-gradient(transparent,#000 2%)}
+@keyframes studio{from{opacity:.3;transform:translateY(2%)}}
+@media(max-width:760px){.campaign img{height:auto}}
+:is(.signature,.night,.garden,.coast) .opening h1{font-size:6.6vw;line-height:.94}
+.coast .opening h1{font-size:8vw}
+@media(max-width:760px){
+:is(.signature,.night,.garden,.coast) .opening h1{font-size:11vw}
+.coast .opening h1{font-size:13vw}
+}
+@media(min-width:761px){.signature img{object-position:center 80%;mask-image:linear-gradient(transparent,#000 9%)}}

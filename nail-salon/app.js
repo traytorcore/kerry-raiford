@@ -198,7 +198,7 @@ function mount(content, fields, end = "") {
         .filter(
           (a) => $(a.hash).getBoundingClientRect().top < innerHeight * 0.42,
         )
-        .pop() || links[0];
+        .pop();
     links.forEach((a) =>
       a === active
         ? a.setAttribute("aria-current", "location")
@@ -304,8 +304,46 @@ ${[
 <path d="M160 136l-43 1M174 110l47 2M235 134l41 8" stroke="#ffdf8c" stroke-width="9"/></g></svg>`;
 const swatch = (name, i) =>
   `<button aria-label="${name}" title="${name}" style="--shade:${c.shades[name]}" data-index="${i}"></button>`;
+const campaigns = {
+  signature: "Four hands spell Marlowe with cobalt French almonds, short square hibiscus nails, mint chrome stilettos and pink pearl coffin nails",
+  night: "Marlowe in chrome hearts, violet thorns, silver stars and gold ribbons",
+  coast: "Marlowe in blue waves, hibiscus, silver ripples and pearls",
+  garden: "Marlowe in lily stems, red bows, golden rays and blue blossoms",
+  cherry: "Four sets spell Marlowe in silver chrome, cherry stems, green cat-eye waves and daisy vines",
+  flame: "Marlowe in red jelly flames, chocolate vines, blue aura and silver pearl swirls",
+  ribbon: "Marlowe in gold rays, black thorns, blue porcelain flowers and a pink ribbon"
+};
+const variant = new URLSearchParams(location.search).get("hero");
+const hero = Object.hasOwn(campaigns, variant) ? variant : "signature";
+const messages = {
+  night: ["Three weeks is<br>too long to hate<br>your nails.", "Too pointy? A little too dark? Tell us while you’re in the chair. We’ll adjust the shape and shade together."],
+  coast: ["Love them on<br>the first look.", "Bring your saved photos. We’ll try the color on one nail so you can see it against your skin before you commit."],
+  garden: ["No more waiting<br>for them to<br>grow out.", "Shorter tips, a softer curve, a finer line. Show us what you’d change about your last set and we’ll start there."]
+};
+const [headline, intro] = messages[hero === "signature" ? "night" : hero] || ["No more<br>“&#8202;it’s fine.”", "Show us your inspo. We’ll check the shape, length and color with you before we finish the set."];
 mount(
-  `<section id="wall"><div><h1>${c.headline.replace("your polish.", "your&nbsp;polish.")}</h1><p>${c.intro}</p>${button}</div><div class="studio">${pic(6, true)}<div class="hand">${hand}<span aria-hidden="true">✦</span></div></div>
+  `<section class="campaign ${hero}">
+<div class="opening">
+<h1>${headline}</h1>
+<div><small>✦　${c.area}</small>
+<p>${intro}</p>
+<a href="#looks">Explore the sets　↘</a></div>
+</div>
+<img src="assets/${hero}.jpg" alt="${campaigns[hero]}">
+</section>` +
+    section(
+      "looks",
+      "Every set, <i>its own.</i>",
+      `<div id="filters" class="row">${["All", ...new Set(c.styles)].map((x) => `<button>${x}</button>`).join("")}</div><p>Concept looks for inspiration</p><div class="mosaic">${c.photos
+        .slice(0, c.styles.length)
+        .map((_, i) => `<button>${pic(i)}</button>`)
+        .join("")}</div>`,
+    ) +
+    section("spin", "Can’t pick?<br><i>Spin for it.</i>",
+      `<div class="machine"><div class="reels" aria-hidden="true">${"<div></div>".repeat(5)}</div>
+      <output id="result" aria-live="polite">Five fingers. One surprise palette.</output>
+      <button class="cta" id="roll">Spin ✦</button> <a id="keep" hidden href="#request">Book this set ↗</a></div>`) +
+  `<section id="wall"><div><h2>${c.headline.replace("your polish.", "your&nbsp;polish.")}</h2><p>${c.intro}</p>${button}</div><div class="studio">${pic(c.styles.length, true)}<div class="hand">${hand}<span aria-hidden="true">✦</span></div></div>
 <div class="rack"><div><strong>Try a shade</strong> <output id="shadeName"></output><div id="colors">${shades.map(swatch).join("")}</div></div><div>Skin tone<div id="tones">${tones.map((v, i) => `<button style="--shade:${v}" aria-label="Skin tone ${i + 1} of 5"></button>`).join("")}</div></div></div></section>` +
     section(
       "services",
@@ -317,14 +355,6 @@ mount(
         )
         .join(""),
       "grid",
-    ) +
-    section(
-      "looks",
-      "Find your look",
-      `<div id="filters" class="row">${["All", ...new Set(c.styles)].map((x) => `<button>${x}</button>`).join("")}</div><p>Concept looks for inspiration</p><div class="mosaic">${c.photos
-        .slice(0, 6)
-        .map((_, i) => `<button>${pic(i)}</button>`)
-        .join("")}</div>`,
     ) +
     section(
       "care",
@@ -391,3 +421,38 @@ $("#filters button").click();
 requestAnimationFrame(() =>
   requestAnimationFrame(() => $("#wall").classList.add("ready")),
 );
+
+const reels = all(".reels div");
+const palettes = [[0,2,8,2,0],[5,6,7,6,5],[9,1,2,1,9],[4,3,1,3,4],[8,7,2,7,8],[0,9,0,9,0]];
+let current = 0;
+function paintSet() {
+  reels.forEach((el,i) => {
+    el.style.setProperty("--color", c.shades[shades[palettes[current][i]]]);
+  });
+}
+paintSet();
+$("#roll").onclick = async () => {
+  const roll = $("#roll");
+  roll.disabled = true;
+  $("#keep").hidden = true;
+  $("#result").textContent = "Spinning…";
+  current = (current + 1 + Math.floor(Math.random()*(palettes.length-1))) % palettes.length;
+  paintSet();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    await Promise.all(reels.map((el,i) => el.animate([
+      {transform:"translateY(-80%)",opacity:0},
+      {transform:"translateY(0)",opacity:1}
+    ], {duration:160, iterations:4+i, easing:"ease-out"}).finished));
+  }
+  $("#result").textContent = [...new Set(palettes[current].map(i=>shades[i]))].join(" + ");
+  roll.textContent = "Spin again ✦";
+  roll.disabled = false;
+  $("#keep").hidden = false;
+};
+$("#keep").onclick = () => {
+  const set = palettes[current];
+  all("#colors button")[set[0]].click();
+  const noteField = $("#note");
+  const other = noteField.value.replace(/^Spin palette: .*($|\n)/m,"");
+  noteField.value = "Spin palette: " + set.map(i=>shades[i]).join(" / ") + "\n" + other;
+};

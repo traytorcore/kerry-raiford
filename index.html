@@ -154,7 +154,19 @@ h2{letter-spacing:-.04em;font:700 1.7rem/1.1 "Instrument Sans","Helvetica Neue",
 .face .pic img,.top .pic img{width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:0;box-shadow:none;translate:none!important}
 .fanned .card.on .face{transform:translateY(-4cqw) scale(1.03);box-shadow:0 26px 40px -14px rgba(20,12,6,.85)}.fanned .card:active .face{transform:translateY(-3cqw) scale(.99)}
 .cap2{position:absolute;left:0;right:0;top:64.5cqw;z-index:3;text-align:center;opacity:0;visibility:hidden;translate:0 16px;transition:opacity .3s var(--ease),translate .48s var(--ease),visibility 0s .48s}
-.cap2 p{margin-bottom:12px}.cap2 b{display:block;color:var(--ink);font-size:1.25rem;line-height:1.25;letter-spacing:-.03em}.cap2 small{font-size:.9rem;color:var(--ink2)}.cap2 .pill{gap:10px}.cap2 .pill svg{width:16px;height:16px}
+.cap2 p{margin-bottom:12px}.cap2 b{display:block;color:var(--ink);font-size:1.25rem;line-height:1.25;letter-spacing:-.03em}.cap2 small{font-size:.9rem;color:var(--ink2)}
+.cap2 .pill{position:relative;isolation:isolate;background:none;border:0;padding:0 28px 0 58px;font:700 .84rem/1.2 Arial,sans-serif;letter-spacing:.015em}
+.cap2 .pill::before{content:"";position:absolute;inset:0 auto 0 0;width:44px;border-radius:99px;background:var(--ink);z-index:-1;transition:width .44s var(--ease)}
+.cap2 .pill svg{position:absolute;left:12px;width:20px;height:20px;color:var(--sel);transition:transform .44s var(--ease)}
+.cap2 .pill line{stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .32s var(--ease)}
+.cap2 .pill span{transition:color .16s .04s}
+.cap2 .pill:is(:hover,:focus-visible,:active){transform:none}
+.cap2 .pill:is(:hover,:focus-visible,:active)::before{width:100%}
+.cap2 .pill:is(:hover,:focus-visible,:active) svg{transform:translateX(10px)}
+.cap2 .pill:is(:hover,:focus-visible,:active) line{stroke-dashoffset:0}
+.cap2 .pill:is(:hover,:focus-visible,:active) span{color:var(--sel);transition-delay:.13s}
+@media(prefers-reduced-motion:reduce){.cap2 .pill::before,.cap2 .pill span,.cap2 .pill svg,.cap2 .pill line{transition:none}}
+
 .fanned .cap2{opacity:1;visibility:visible;translate:0 0;transition-delay:.16s,.16s,0s}
 .fanned .front{opacity:0;translate:0 22%;visibility:hidden;transition:opacity .36s var(--ease),translate .62s var(--ease-panel),visibility 0s .62s}.fanned .back{opacity:0;scale:.92}
 .folder:not(.fanned){cursor:pointer}
@@ -268,7 +280,7 @@ h2{letter-spacing:-.04em;font:700 1.7rem/1.1 "Instrument Sans","Helvetica Neue",
       <div class="tab"><h2>Projects</h2></div>
       <div class="foot"><span><b data-to="3">3</b> projects</span><strong>Open</strong></div>
     </div>
-    <div class="cap2"><p><b>Core, Traytor, Command Center</b><small>Pick a card to open it</small></p><button class="pill" type="button"><span>Open Core</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div>
+    <div class="cap2"><p><b>Core, Traytor, Command Center</b><small>Pick a card to open it</small></p><button class="pill" type="button"><span>Open Core</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/><line x1="16" y1="12" x2="0" y2="12"/></svg></button></div>
   </div>
 </section>
 <section id="sites">
@@ -276,7 +288,7 @@ h2{letter-spacing:-.04em;font:700 1.7rem/1.1 "Instrument Sans","Helvetica Neue",
     <span class="back" aria-hidden="true"></span>
     <div class="fan">
       <button class="card" type="button" data-open="rooms" data-name="Alder Row Interiors" data-sub="Interior design concept" aria-label="Alder Row Interiors, Interior design concept" aria-haspopup="dialog"><span class="face"><span class="shot pic"><img src="site-rooms.jpg" alt="Alder Row Interiors home page with a dark living room" width="1080" height="780"></span></span></button>
-      <button class="card" type="button" data-open="nails" data-name="Marlowe Nail Room" data-sub="Nail salon concept" aria-label="Marlowe Nail Room, Nail salon concept" aria-haspopup="dialog"><span class="face"><span class="shot pic"><img src="site-nails.jpg" alt="Marlowe Nail Room home page with a bottle of red polish and a painted hand" width="1080" height="780"></span></span></button>
+      <button class="card" type="button" data-open="nails" data-name="Marlowe Nail Room" data-sub="Nail salon concept" aria-label="Marlowe Nail Room, Nail salon concept" aria-haspopup="dialog"><span class="face"><span class="shot pic"><img src="site-nails.jpg" alt="Marlowe Nail Room home page with four manicures spelling Marlowe" width="1080" height="780"></span></span></button>
       <button class="card" type="button" data-open="lawn" data-name="Bayline Lawn Co." data-sub="Lawn care concept" aria-label="Bayline Lawn Co., Lawn care concept" aria-haspopup="dialog"><span class="face"><span class="shot pic"><img src="site-lawn.jpg" alt="Bayline Lawn Co. home page with a striped lawn in front of a white house" width="1080" height="780"></span></span></button>
     </div>
     <div class="front">
@@ -284,7 +296,7 @@ h2{letter-spacing:-.04em;font:700 1.7rem/1.1 "Instrument Sans","Helvetica Neue",
       <div class="tab"><h2>Website design</h2></div>
       <div class="foot"><span><b data-to="3">3</b> sites</span><strong>Open</strong></div>
     </div>
-    <div class="cap2"><p><b>Interiors, nails and lawn care</b><small>Pick a card to open it</small></p><button class="pill" type="button"><span>Open Alder Row Interiors</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div>
+    <div class="cap2"><p><b>Interiors, nails and lawn care</b><small>Pick a card to open it</small></p><button class="pill" type="button"><span>Open Alder Row Interiors</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/><line x1="16" y1="12" x2="0" y2="12"/></svg></button></div>
   </div>
 </section>
 </div>
@@ -345,9 +357,9 @@ const info={
  traytor:['Traytor','Founder, 2022 to 2024, relaunch planned','<span class="motto">Betray the narrative.</span>It’s okay to be <strong>different from what’s around you.</strong> Embrace who you are, then <strong>keep growing</strong> into someone better.</p><p class="more">That’s the message behind this streetwear brand. I did everything except sew the clothes.',['Created more than 20 pieces of clothing','Designed them in Procreate, Photoshop and Illustrator','Took measurements and recreated garments','Made the social videos, now past 2.8M views on TikTok']],
  core:['Core','Founder, 2025 to present','The company behind my other work. Core helps <strong>people, brands and businesses</strong> strengthen themselves <strong>from within.</strong>',['Set the idea, name and direction','Home for the products I build, including Command Center']],
  cc:['<svg class="lock" role="img" aria-label="core" viewBox="0 0 386 120"><use href="#cclogo"/></svg>','Designer and builder','Command Center is an app that lets <strong>sales teams</strong> track <strong>how they are performing.</strong>',['Designed the interface','Built the working app','Shaped by my own time on a sales team'],'','',[['cc-reports.jpg',658,'Reports screen comparing weekly totals'],['cc-donations.jpg',578,'Donation chart for one week']],'Shown with made up people and numbers.'],
- nails:['Marlowe Nail Room','Website concept','A playful site for a nail salon, where people <strong>try a color before they book.</strong>',['Ten polish shades to try on a drawn hand', 'Skin tones to match your own', 'Your favorite shade carries into the booking form'],'nail-salon/','Visit the site',[['site-nails-2.jpg',900,'Gallery of nail looks with filters']],'Made up business. Photos, prices and reviews are samples.'],
- lawn:['Bayline Lawn Co.','Website concept','A bold site for a lawn care company, built to <strong>get a quote fast.</strong>',['Drag a mower to cut the grass', 'A price range that updates as you choose', 'Before and after slider'],'lawn-care/','Visit the site',[['site-lawn-2.jpg',900,'Before and after view of a front yard']],'Made up business. Photos, prices and reviews are samples.'],
- rooms:['Alder Row Interiors','Website concept','A calm site for an interior designer, where <strong>the rooms do the talking.</strong>',['One room that moves from morning to dusk', 'Wall, wood and fabric sets to compare', 'Three design concepts with floor plans'],'interior-design/','Visit the site',[['site-rooms-2.jpg',900,'Living room in morning light']],'Made up business. Photos, prices and reviews are samples.']};
+ nails:['Marlowe Nail Room','Website concept','A playful site for a nail salon, where people <strong>try a color before they book.</strong>',['Ten polish shades to try on a drawn hand', 'Skin tones to match your own', 'Your favorite shade carries into the booking form'],'nail-salon/index.html','Visit the site',[['site-nails-2.jpg',900,'Gallery of nail looks with filters']],'Made up business. Photos, prices and reviews are samples.'],
+ lawn:['Bayline Lawn Co.','Website concept','A bold site for a lawn care company, built to <strong>get a quote fast.</strong>',['Drag a mower to cut the grass', 'A price range that updates as you choose', 'Before and after slider'],'lawn-care/index.html','Visit the site',[['site-lawn-2.jpg',900,'Before and after view of a front yard']],'Made up business. Photos, prices and reviews are samples.'],
+ rooms:['Alder Row Interiors','Website concept','A calm site for an interior designer, where <strong>the rooms do the talking.</strong>',['One room that moves from morning to dusk', 'Wall, wood and fabric sets to compare', 'Three design concepts with floor plans'],'interior-design/index.html','Visit the site',[['site-rooms-2.jpg',900,'Living room in morning light']],'Made up business. Photos, prices and reviews are samples.']};
 const sheet=$('#sheet');let from,ghost,runs=[],trip=0;const folders=[...document.querySelectorAll('.folder')];
 // the card is tilted, so work from its middle, its true size and its angle. The window starts as the square at its own top
 function spot(){const e=from.querySelector('.face'),r=e.getBoundingClientRect(),z=new DOMMatrix(getComputedStyle(e).transform).a,w=e.offsetWidth*z;return{x:r.left+r.width/2,y:r.top+r.height/2,w,left:r.left+r.width/2-w/2,top:r.top+r.height/2-w/2,a:parseFloat(getComputedStyle(from).getPropertyValue('--r'))}}
